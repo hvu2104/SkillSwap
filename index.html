@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKILL SWAP — Trao điều mình giỏi, Học điều mình thích</title>
+<meta name="description" content="SKILL SWAP — nền tảng trao đổi kỹ năng ngang hàng, miễn phí cho sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%233E4B8E' d='M50 0C54 36 64 46 100 50C64 54 54 64 50 100C46 64 36 54 0 50C36 46 46 36 50 0Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{
+  --seashell:#FFF4EB; --wheat:#F6E0B6; --powder:#A6BCC9; --blue:#3E4B8E; --violet:#3D1534;
+  --ink:#3D1534; --muted:#6d5566; --line:rgba(61,21,52,.16); --line-l:rgba(255,244,235,.18);
+  --serif:"Fraunces",Georgia,serif; --sans:"Be Vietnam Pro",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1); --r:2px; --pad:clamp(20px,4vw,72px); --navh:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--seashell);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:100%;padding-inline:var(--pad)}
+section{position:relative}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;letter-spacing:-.015em}
+h2{font-size:clamp(2.2rem,4.8vw,4.2rem)}
+h2 em,h1 em{font-style:italic;font-weight:500;color:var(--blue)}
+.eyebrow{display:inline-flex;align-items:center;gap:.8rem;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.lead{font-size:clamp(1rem,1.25vw,1.15rem);color:var(--muted);max-width:58ch}
+.sec{padding:clamp(80px,10vw,150px) 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 4vw;align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.sec-head .eyebrow{grid-column:1/-1}
+.photo{overflow:hidden;position:relative;background:var(--powder)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.cap{font-size:.78rem;color:var(--muted);margin-top:.6rem;letter-spacing:.02em}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.6rem;border-radius:var(--r);font-weight:600;font-size:.95rem;overflow:hidden;isolation:isolate;transition:color .5s var(--ease)}
+.btn::after{content:"";position:absolute;inset:0;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease);z-index:-1}
+.btn:hover::after{transform:scaleX(1);transform-origin:left}
+.btn-primary{background:var(--blue);color:var(--seashell)}
+.btn-primary::after{background:var(--violet)}
+.btn-ghost{border:1px solid var(--ink)}
+.btn-ghost::after{background:var(--ink)}
+.btn-ghost:hover{color:var(--seashell)}
+.btn .arr{transition:transform .5s var(--ease)}
+.btn:hover .arr{transform:translateX(5px)}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:var(--violet);color:var(--wheat);display:grid;place-items:center;text-align:center}
+#loader .ld-star{width:56px;height:56px;margin:0 auto 1.2rem;animation:spin 1.6s var(--ease) infinite}
+#loader .ld-txt{font-family:var(--serif);font-size:clamp(1.2rem,2.4vw,1.8rem);overflow:hidden}
+#loader .ld-txt span{display:inline-block}
+#loader .ld-bar{width:180px;height:1px;background:rgba(246,224,182,.2);margin:1.4rem auto 0;overflow:hidden}
+#loader .ld-bar i{display:block;height:100%;width:0;background:var(--wheat)}
+@keyframes spin{0%{transform:rotate(0) scale(.8)}50%{transform:rotate(180deg) scale(1.1)}100%{transform:rotate(360deg) scale(.8)}}
+
+/* progress + nav (full width) */
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+header.nav{position:fixed;top:0;left:0;right:0;height:var(--navh);z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:0 var(--pad);background:rgba(255,244,235,.82);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid transparent;transition:transform .6s var(--ease),border-color .4s}
+header.nav.hide{transform:translateY(-100%)}
+header.nav.scrolled{border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:var(--serif);font-weight:700;font-size:1.3rem;letter-spacing:.02em;justify-self:start}
+.logo svg{width:26px;height:26px;transition:transform .8s var(--ease)}
+.logo:hover svg{transform:rotate(90deg)}
+.nav-links{display:flex;gap:2.2rem;font-size:.9rem;font-weight:500}
+.nav-links a{position:relative;padding:.2rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-right{justify-self:end;display:flex;align-items:center;gap:1.4rem}
+.nav-right .tel{font-size:.85rem;font-weight:500;color:var(--muted)}
+.nav .btn{padding:.75rem 1.2rem;font-size:.88rem}
+.burger{display:none;width:44px;height:44px;place-items:center}
+.burger span{display:block;width:22px;height:1.5px;background:var(--ink);position:relative;transition:.4s var(--ease)}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:22px;height:1.5px;background:var(--ink);transition:.4s var(--ease)}
+.burger span::before{top:-7px}.burger span::after{top:7px}
+body.menu-open .burger span{background:transparent}
+body.menu-open .burger span::before{top:0;transform:rotate(45deg);background:var(--wheat)}
+body.menu-open .burger span::after{top:0;transform:rotate(-45deg);background:var(--wheat)}
+#mmenu{position:fixed;inset:0;z-index:45;background:var(--violet);color:var(--wheat);display:flex;flex-direction:column;justify-content:center;padding:0 8vw;gap:.4rem;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease)}
+body.menu-open #mmenu{clip-path:inset(0 0 0 0)}
+#mmenu a{font-family:var(--serif);font-size:2.4rem;border-bottom:1px solid var(--line-l);padding:.4rem 0;opacity:0;transform:translateY(20px);transition:.6s var(--ease)}
+body.menu-open #mmenu a{opacity:1;transform:none}
+body.menu-open #mmenu a:nth-child(2){transition-delay:.05s}body.menu-open #mmenu a:nth-child(3){transition-delay:.1s}body.menu-open #mmenu a:nth-child(4){transition-delay:.15s}body.menu-open #mmenu a:nth-child(5){transition-delay:.2s}body.menu-open #mmenu a:nth-child(6){transition-delay:.25s}
+body.menu-open header.nav{background:transparent;backdrop-filter:none;border-color:transparent}
+body.menu-open header.nav .logo{color:var(--wheat)}
+
+/* hero */
+.hero{min-height:100svh;padding:calc(var(--navh) + 40px) 0 50px;display:flex;align-items:stretch}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px,4vw,80px);width:100%}
+.hero-text{display:flex;flex-direction:column;justify-content:center}
+.kicker{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem;display:flex;justify-content:space-between;gap:1rem}
+.hero h1{font-size:clamp(3rem,7.4vw,7.2rem);margin:1.6rem 0 1.6rem}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block}
+.hero h1 .sw{font-style:normal;color:var(--blue);display:inline-block;animation:swapspin 4s var(--ease) infinite}
+@keyframes swapspin{0%,40%{transform:rotateY(0)}50%,90%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem}
+.hero-meta{display:grid;grid-template-columns:repeat(3,1fr);margin-top:3rem;border-top:1px solid var(--line)}
+.hero-meta div{font-size:.82rem;color:var(--muted);padding:1rem 1rem 0 0}
+.hero-meta div+div{padding-left:1rem;border-left:1px solid var(--line)}
+.hero-meta strong{display:block;font-family:var(--serif);font-size:2rem;color:var(--ink);line-height:1.1}
+.collage{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1.2fr 1fr;gap:12px;min-height:min(78vh,760px)}
+.collage .photo{position:relative}
+.collage .photo img{transform:scale(1.15)}
+.collage .p1{grid-row:span 2}
+.collage .tag{position:absolute;left:0;bottom:0;background:var(--seashell);padding:.7rem 1rem .6rem;font-size:.8rem;font-weight:600;line-height:1.3}
+.collage .tag small{display:block;font-weight:500;color:var(--muted)}
+.scroll-cue{position:absolute;left:var(--pad);bottom:18px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:.8rem}
+.scroll-cue::after{content:"";width:50px;height:1px;background:var(--ink);animation:cue 2.2s var(--ease) infinite;transform-origin:left}
+@keyframes cue{0%{transform:scaleX(0)}50%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+
+/* marquee */
+.marquee{background:var(--violet);color:var(--wheat);padding:1.2rem 0;overflow:hidden}
+.marquee .track{display:flex;width:max-content;animation:mq 36s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{display:flex;align-items:center;gap:2rem;padding-right:2rem;font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,2.1rem);white-space:nowrap}
+.marquee span::after{content:"/";color:var(--powder);font-style:italic}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* problem */
+.problem-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,6vw,110px);align-items:start}
+.problem-sticky{position:sticky;top:calc(var(--navh) + 40px)}
+.problem-sticky .photo{aspect-ratio:16/10;margin-top:2.4rem}
+.big-quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.35;margin-top:2rem;padding-left:1.2rem;border-left:2px solid var(--blue)}
+.stat{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:.3rem 2rem;align-items:center;padding:1.6rem 0;border-top:1px solid var(--line)}
+.stat:last-of-type{border-bottom:1px solid var(--line)}
+.stat .num{font-family:var(--serif);font-size:clamp(2.6rem,4.6vw,4rem);color:var(--blue);line-height:1;grid-row:span 2}
+.stat .num sup{font-size:.4em}
+.stat p{font-weight:500}
+.bar{height:3px;background:rgba(61,21,52,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:var(--w);background:var(--blue);transform-origin:left}
+.stat.alt .num{color:var(--violet)}
+.stat.alt .bar i{background:var(--violet)}
+.note{font-size:.78rem;color:var(--muted);margin-top:1rem}
+
+/* full-bleed band */
+.band{height:clamp(420px,80vh,820px);overflow:hidden;position:relative;color:var(--seashell)}
+.band img{position:absolute;inset:-15% 0 auto;height:130%;width:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(61,21,52,.05),rgba(61,21,52,.75))}
+.band .in{position:absolute;inset:auto 0 0;z-index:1;padding:0 var(--pad) clamp(40px,6vw,80px);display:flex;justify-content:space-between;align-items:end;gap:2rem}
+.band h2{max-width:16ch;color:var(--seashell)}
+.band h2 em{color:var(--wheat)}
+.band p{max-width:34ch;color:rgba(255,244,235,.8)}
+
+/* benefits */
+.benefits{background:var(--wheat)}
+.ben-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.ben{padding:2rem 1.8rem 2.4rem 0;display:flex;flex-direction:column;gap:.9rem;position:relative}
+.ben+.ben{padding-left:1.8rem;border-left:1px solid var(--line)}
+.ben::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--violet);transition:width .8s var(--ease)}
+.ben+.ben::before{left:0}
+.ben:hover::before{width:100%}
+.ben .k{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--blue)}
+.ben h3{font-size:clamp(1.4rem,1.9vw,1.75rem)}
+.ben p{color:var(--muted);font-size:.95rem}
+.ben-photo{margin-top:clamp(40px,5vw,70px);display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+.ben-photo .photo{height:clamp(260px,32vw,480px)}
+.ben-photo .photo img{height:120%}
+.ben-photo .photo:first-child{grid-row:span 2;height:auto;min-height:clamp(420px,46vw,720px)}
+.ben-photo .quote-card{grid-column:2/4;background:var(--blue);color:var(--seashell);padding:clamp(1.5rem,3vw,2.8rem);display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
+.ben-photo .quote-card p{font-family:var(--serif);font-size:clamp(1.4rem,2.4vw,2.2rem);line-height:1.22}
+.ben-photo .quote-card span{color:var(--powder);font-size:.85rem}
+.ben-photo .stack{display:grid;grid-template-rows:1fr auto;gap:12px}
+
+/* compare */
+.compare{border-top:1px solid var(--ink)}
+.crow{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.2fr}
+.crow>div{padding:1.3rem 1.4rem 1.3rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.crow>div+div{padding-left:1.4rem}
+.crow.head>div{font-weight:600;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.crow>div:first-child{font-family:var(--serif);font-size:1.15rem;font-weight:600}
+.crow.head>div:first-child{font-family:var(--sans);font-size:.76rem}
+.crow>div:last-child{background:rgba(166,188,201,.28);color:var(--blue);font-weight:600}
+.crow.head>div:last-child{background:var(--blue);color:var(--seashell)}
+.crow>div.x{color:var(--muted)}
+
+/* 3D */
+.orbit{background:var(--violet);color:var(--seashell);overflow:hidden}
+.orbit-grid{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;min-height:100vh}
+#three{position:relative;height:min(100vh,860px);cursor:grab}
+#three:active{cursor:grabbing}
+#three canvas{display:block;width:100%!important;height:100%!important}
+#three .hint{position:absolute;left:var(--pad);bottom:24px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--powder)}
+.orbit-text{padding:clamp(60px,8vw,120px) var(--pad) clamp(60px,8vw,120px) 0}
+.orbit-text .eyebrow{color:var(--wheat)}
+.orbit-text h2{color:var(--seashell);margin:1.2rem 0}
+.orbit-text h2 em{color:var(--wheat)}
+.orbit-text .lead{color:rgba(255,244,235,.72)}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;margin-top:2.6rem;border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l);padding:1.4rem 0}
+.pair small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--powder);margin-bottom:.3rem}
+.pair b{font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.8rem);font-weight:600;display:block;transition:opacity .4s,transform .5s var(--ease)}
+.pair .give b{color:#c3cdf5}.pair .get b{color:var(--wheat)}
+.pair .x{font-family:var(--serif);font-size:1.8rem;color:var(--powder)}
+.pair.out b{opacity:0;transform:translateY(10px)}
+
+/* steps */
+.steps{background:var(--seashell);overflow:hidden;border-top:1px solid var(--line)}
+.steps-pin{padding:clamp(90px,10vw,130px) 0 clamp(60px,6vw,90px)}
+.steps-track{display:flex;gap:0;padding-inline:var(--pad);width:max-content}
+.step{width:clamp(290px,26vw,400px);flex-shrink:0;border-left:1px solid var(--line);padding:0 2rem 1rem;display:flex;flex-direction:column;gap:1rem;min-height:440px}
+.step .n{font-family:var(--serif);font-size:5rem;line-height:.9;color:var(--blue)}
+.step h3{font-size:1.8rem}
+.step p,.step li{color:var(--muted);font-size:.95rem}
+.step ul{padding-left:1.1rem;display:grid;gap:.35rem}
+.step .tag{margin-top:auto;align-self:flex-start;font-size:.78rem;font-weight:600;padding-top:.8rem;border-top:1px solid var(--ink);color:var(--violet)}
+.step.img{padding:0;border-left:0;margin:0 1.2rem;width:clamp(300px,30vw,460px)}
+.step.img .photo{height:100%}
+.steps-progress{margin:2.4rem var(--pad) 0;height:1px;background:var(--line)}
+.steps-progress i{display:block;height:2px;margin-top:-.5px;background:var(--blue);transform-origin:left;transform:scaleX(0)}
+.steps .warn{margin:1.4rem var(--pad) 0;font-size:.82rem;color:var(--muted);max-width:90ch}
+
+/* skill point */
+.sp{background:#fbeadf}
+.sp-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,90px);align-items:start}
+.wallet{background:var(--blue);color:var(--seashell);padding:2.2rem;position:relative;overflow:hidden}
+.wallet .lbl{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--powder)}
+.wallet .pts{display:flex;align-items:baseline;gap:.6rem;margin:.6rem 0 .3rem}
+.wallet .pts b{font-family:var(--serif);font-size:clamp(4.4rem,8vw,7rem);line-height:1;display:inline-block}
+.wallet .held{font-size:.9rem;color:var(--wheat);min-height:1.5em}
+.wallet .actions{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:1.6rem;background:var(--line-l);border:1px solid var(--line-l)}
+.wallet .actions button{padding:.9rem 1rem;background:var(--blue);font-size:.85rem;font-weight:600;text-align:left;transition:background .3s}
+.wallet .actions button:hover{background:#34407a}
+.wallet .log{margin-top:1.2rem;font-size:.82rem;color:rgba(255,244,235,.72);min-height:3.2em}
+.wallet .log div{animation:logIn .5s var(--ease)}
+@keyframes logIn{from{opacity:0;transform:translateY(8px)}}
+.pop{position:absolute;font-family:var(--serif);font-size:1.6rem;color:var(--wheat);pointer-events:none;z-index:2}
+.sp-photo{margin-top:12px;height:240px}
+.rules{border-top:1px solid var(--ink)}
+.rule{display:grid;grid-template-columns:150px 1fr;gap:1.5rem;padding:1.3rem 0;border-bottom:1px solid var(--line);transition:padding .5s var(--ease)}
+.rule:hover{padding-left:.6rem}
+.rule h4{font-family:var(--serif);font-size:1.15rem;font-weight:600}
+.rule h4 span{display:block;font-size:2rem;color:var(--blue);line-height:1}
+.rule h4 span.neg{color:#9b2c55}
+.rule p{font-size:.95rem;color:var(--muted)}
+
+/* media */
+.media-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(120px,13vw,220px);gap:12px}
+.m{overflow:hidden;position:relative;background:var(--powder)}
+.m img,.m video{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.m:hover img{transform:scale(1.05)}
+.m figcaption{position:absolute;left:0;bottom:0;padding:.5rem .9rem;background:var(--seashell);font-size:.78rem;font-weight:600;transform:translateY(100%);transition:.5s var(--ease)}
+.m:hover figcaption{transform:none}
+.m.v{grid-column:span 7;grid-row:span 3}
+.m.a{grid-column:span 5;grid-row:span 2}
+.m.b{grid-column:span 5;grid-row:span 1;background:var(--violet);color:var(--wheat);display:flex;flex-direction:column;justify-content:center;padding:1.4rem 1.6rem}
+.m.b strong{font-family:var(--serif);font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.05}
+.m.b span{color:var(--powder);font-size:.88rem}
+.m.c{grid-column:span 4;grid-row:span 2}
+.m.d{grid-column:span 4;grid-row:span 2}
+.m.e{grid-column:span 4;grid-row:span 2}
+.play{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:.8rem;padding:.9rem 1.2rem;background:var(--seashell);font-weight:600;font-size:.85rem;z-index:2}
+.play svg{width:12px;height:12px;fill:var(--violet)}
+
+/* testimonials */
+.tst{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tst-track{display:flex;width:max-content;animation:mq 60s linear infinite}
+.tst:hover .tst-track{animation-play-state:paused}
+.tcard{width:420px;flex-shrink:0;border-right:1px solid var(--line);padding:2rem 2rem 1.8rem;display:flex;flex-direction:column;gap:1rem}
+.tcard .swap{font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.tcard p{font-family:var(--serif);font-size:1.2rem;line-height:1.4}
+.tcard .who{display:flex;align-items:center;gap:.8rem;margin-top:auto;font-size:.9rem}
+.tcard .who small{display:block;color:var(--muted);font-size:.78rem}
+.tcard .who::before{content:"";width:24px;height:1px;background:var(--ink)}
+
+/* register */
+.register{background:var(--powder)}
+.reg-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,90px);align-items:start}
+.reg-side h2{margin:1.2rem 0}
+.reg-side ol{list-style:none;counter-reset:r;margin-top:1.8rem;border-top:1px solid rgba(61,21,52,.25)}
+.reg-side li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;padding:.9rem 0;border-bottom:1px solid rgba(61,21,52,.25);font-weight:500}
+.reg-side li::before{content:"0" counter(r);font-family:var(--serif);font-style:italic;color:var(--blue)}
+.reg-photos{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:2rem}
+.reg-photos .photo{height:clamp(200px,20vw,300px)}
+.reg-photos .photo img{height:120%}
+form.card{background:var(--seashell);padding:clamp(1.6rem,3vw,3rem);display:grid;gap:1.2rem}
+form.card h3{font-size:1.6rem}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.field{display:grid;gap:.4rem}
+.field label,.field .lb{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select{width:100%;padding:.75rem 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font:inherit;font-size:1rem;color:var(--ink);transition:border-color .3s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--blue);box-shadow:0 1px 0 var(--blue)}
+.field.err input,.field.err select{border-color:#b3264f}
+.field .msg{font-size:.76rem;color:#b3264f;display:none}
+.field.err .msg{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;padding-top:.3rem}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:.45rem .8rem;border:1px solid var(--line);border-radius:var(--r);font-size:.85rem;font-weight:500;cursor:pointer;transition:all .35s var(--ease);user-select:none}
+.chips span:hover{border-color:var(--ink)}
+.chips input:checked+span{background:var(--blue);border-color:var(--blue);color:var(--seashell)}
+.chips input:focus-visible+span{outline:2px solid var(--violet);outline-offset:2px}
+.chips.learn input:checked+span{background:var(--violet);border-color:var(--violet)}
+.field.err .chips span{border-color:rgba(179,38,79,.5)}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-size:.85rem;color:var(--muted)}
+.check input{margin-top:.25rem;accent-color:var(--blue);width:16px;height:16px}
+form .btn{justify-self:start}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,90px)}
+.faq-grid .photo{aspect-ratio:4/3;margin-top:2rem}
+#faqList{border-top:1px solid var(--ink)}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem 0;text-align:left;font-family:var(--serif);font-size:clamp(1.15rem,1.7vw,1.45rem);font-weight:600}
+.qa .pm{width:18px;height:18px;flex-shrink:0;position:relative}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:0;top:50%;width:18px;height:1.5px;background:currentColor}
+.qa .pm::after{rotate:90deg;transition:rotate .5s var(--ease)}
+.qa.open .pm::after{rotate:0deg}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 0 1.5rem;color:var(--muted);max-width:64ch}
+
+/* contact + footer */
+.contact{background:var(--violet);color:var(--seashell)}
+.contact .eyebrow{color:var(--wheat)}
+.big-cta{font-size:clamp(2.8rem,8.4vw,8.4rem);line-height:.96;margin:1.2rem 0 3rem}
+.big-cta em{color:var(--wheat)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:0 clamp(24px,4vw,70px);border-top:1px solid var(--line-l)}
+.c-list a,.c-list div{display:grid;grid-template-columns:110px 1fr;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--line-l);transition:padding .5s var(--ease),color .3s}
+.c-list a:hover{padding-left:.6rem;color:var(--wheat)}
+.c-list small{color:var(--powder);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;padding-top:.2rem}
+.c-list b{font-weight:600;word-break:break-word}
+.c-list span.sub{display:block;font-size:.82rem;color:var(--powder);font-weight:400}
+.team-list{display:flex;flex-direction:column}
+.team-list span{padding:.55rem 0;border-bottom:1px solid var(--line-l);font-size:.95rem}
+.team-list span.lead-m{color:var(--wheat);font-weight:600}
+.map{margin-top:1.2rem;min-height:300px;height:100%;filter:grayscale(.5) contrast(1.05)}
+.map iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
+.footer-word{font-family:var(--serif);font-weight:700;font-size:clamp(3rem,15.5vw,18rem);line-height:.82;text-align:center;color:var(--wheat);background:var(--violet);padding:3rem 0 1.2rem;margin-top:-1px;overflow:hidden;white-space:nowrap;letter-spacing:-.02em}
+.footer-word span{display:inline-block}
+footer{background:var(--violet);color:rgba(255,244,235,.6);font-size:.82rem;margin-top:-1px}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.6rem;padding-bottom:1.6rem}
+
+/* modal */
+#modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(61,21,52,.6);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .5s var(--ease);padding:1rem}
+#modal.show{opacity:1;pointer-events:auto}
+#modal .box{background:var(--seashell);padding:2.6rem 2.2rem;max-width:460px;transform:translateY(30px);transition:transform .7s var(--ease);border-top:4px solid var(--blue)}
+#modal.show .box{transform:none}
+#modal .coin{font-family:var(--serif);font-size:3.4rem;color:var(--blue);line-height:1;margin-bottom:.4rem}
+#modal h3{font-size:1.8rem;margin-bottom:.6rem}
+#modal p{color:var(--muted);margin-bottom:1.6rem}
+.confetti{position:fixed;pointer-events:none;z-index:95;width:12px;height:12px;clip-path:path("M6 0C6.4 4.3 7.7 5.6 12 6C7.7 6.4 6.4 7.7 6 12C5.6 7.7 4.3 6.4 0 6C4.3 5.6 5.6 4.3 6 0Z")}
+
+/* initial states only when animation libs present */
+html.anim [data-reveal]{opacity:0;transform:translateY(40px)}
+html.anim [data-reveal="clip"]{opacity:1;transform:none;clip-path:inset(100% 0 0 0)}
+html.anim .hero h1 .ln>span{transform:translateY(110%)}
+html.anim .hero [data-hero]{opacity:0;transform:translateY(24px)}
+html.anim .collage .photo{clip-path:inset(100% 0 0 0)}
+
+@media (max-width:1100px){
+  .ben-grid{grid-template-columns:1fr 1fr}
+  .ben:nth-child(3){padding-left:0;border-left:0}
+  .ben:nth-child(n+3){border-top:1px solid var(--line)}
+  .c-grid{grid-template-columns:1fr 1fr}
+  .c-grid>.map-col{grid-column:span 2}
+  .nav-right .tel{display:none}
+}
+@media (max-width:900px){
+  .ben-photo .photo:first-child{grid-row:auto;min-height:0}
+  header.nav{grid-template-columns:1fr auto}
+  .nav-links,.nav-right .btn{display:none}
+  .burger{display:grid}
+  .hero-grid,.problem-grid,.sp-grid,.reg-grid,.faq-grid,.orbit-grid,.sec-head{grid-template-columns:1fr}
+  .problem-sticky{position:static}
+  .collage{min-height:520px}
+  .ben-photo{grid-template-columns:1fr}
+  .ben-photo .quote-card{grid-column:auto}
+  .compare{overflow-x:auto}
+  .crow{min-width:720px}
+  #three{height:52vh}
+  .orbit-text{padding:0 var(--pad) 80px}
+  .steps-track{flex-direction:column;width:auto}
+  .step{width:auto;min-height:0;border-left:0;border-top:1px solid var(--line);padding:1.6rem 0}
+  .step.img{height:280px;margin:0 0 1rem;width:auto}
+  .steps-progress{display:none}
+  .media-grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .m.v{grid-column:span 2;grid-row:span 2}
+  .m.a,.m.c,.m.d,.m.e{grid-column:span 1;grid-row:span 1}
+  .m.b{grid-column:span 2}
+}
+@media (max-width:600px){
+  .ben-grid,.fgrid,.c-grid{grid-template-columns:1fr}
+  .ben+.ben{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .c-grid>.map-col{grid-column:auto}
+  .rule{grid-template-columns:1fr;gap:.3rem}
+  .stat{grid-template-columns:1fr;gap:.6rem}
+  .stat .num{grid-row:auto}
+  .tcard{width:300px}
+  .collage{grid-template-columns:1fr 1fr;min-height:440px}
+  .wallet .actions{grid-template-columns:1fr}
+  .band .in{flex-direction:column;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div>
+    <svg class="ld-star" viewBox="0 0 100 100"><path fill="#F6E0B6" d="M50 0C54 36 64 46 100 50C64 54 54 64 50 100C46 64 36 54 0 50C36 46 46 36 50 0Z"/></svg>
+    <div class="ld-txt"><span>Trao điều mình giỏi · Học điều mình thích</span></div>
+    <div class="ld-bar"><i></i></div>
+  </div>
+</div>
+
+<div id="progress"></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo" aria-label="SKILL SWAP – về đầu trang">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#3E4B8E" d="M50 0C54 36 64 46 100 50C64 54 54 64 50 100C46 64 36 54 0 50C36 46 46 36 50 0Z"/></svg>
+    SKILL SWAP
+  </a>
+  <nav class="nav-links" aria-label="Điều hướng chính">
+    <a href="#van-de">Vì sao</a>
+    <a href="#loi-ich">Lợi ích</a>
+    <a href="#trao-doi">Trao đổi</a>
+    <a href="#quy-trinh">Quy trình</a>
+    <a href="#skill-point">Skill Point</a>
+    <a href="#lien-he">Liên hệ</a>
+  </nav>
+  <div class="nav-right">
+    <a class="tel" href="tel:0382949218">0382 949 218</a>
+    <a href="#dang-ky" class="btn btn-primary">Đăng ký <span class="arr">→</span></a>
+    <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+<nav id="mmenu" aria-label="Menu di động">
+  <a href="#van-de">Vì sao</a><a href="#loi-ich">Lợi ích</a><a href="#quy-trinh">Quy trình</a><a href="#skill-point">Skill Point</a><a href="#dang-ky">Đăng ký</a><a href="#lien-he">Liên hệ</a>
+</nav>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="kicker" data-hero><span>ULIS – ĐHQGHN</span><span>Nền tảng trao đổi kỹ năng</span></div>
+      <h1>
+        <span class="ln"><span>Trao điều mình</span></span>
+        <span class="ln"><span><em>giỏi</em> <span class="sw">⇄</span></span></span>
+        <span class="ln"><span>Học điều mình</span></span>
+        <span class="ln"><span><em>thích.</em></span></span>
+      </h1>
+      <p class="lead" data-hero>Bạn giỏi Canva, mình biết tiếng Hàn? Hãy đổi cho nhau. SKILL SWAP ghép cặp sinh viên theo kỹ năng <b>“đang có”</b> và <b>“muốn học”</b>: học ngang hàng, thực hành trực tiếp, hoàn toàn miễn phí.</p>
+      <div class="cta" data-hero>
+        <a href="#dang-ky" class="btn btn-primary magnetic">Tham gia & nhận 2 Skill Points <span class="arr">→</span></a>
+        <a href="#quy-trinh" class="btn btn-ghost magnetic">Cách hoạt động</a>
+      </div>
+      <div class="hero-meta" data-hero>
+        <div><strong>0đ</strong>phí mỗi buổi trao đổi</div>
+        <div><strong>6 bước</strong>đăng ký đến tích điểm</div>
+        <div><strong>1 : 1</strong>hoặc nhóm nhỏ</div>
+      </div>
+    </div>
+    <div class="collage">
+      <div class="photo p1"><img src="assets/hero.jpg" alt="Nhóm sinh viên cùng học và trao đổi bên laptop"><span class="tag">Thiết kế Canva ⇄ Giao tiếp tiếng Hàn<small>Một ví dụ ghép cặp trên SKILL SWAP</small></span></div>
+      <div class="photo p2"><img src="assets/pair.jpg" alt="Hai bạn sinh viên trò chuyện, chia sẻ kỹ năng"></div>
+      <div class="photo p3"><img src="assets/focus.jpg" alt="Sinh viên tập trung học trên laptop"></div>
+    </div>
+  </div>
+  <div class="scroll-cue">Cuộn xuống</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<!-- PROBLEM -->
+<section class="sec" id="van-de">
+  <div class="wrap problem-grid">
+    <div class="problem-sticky">
+      <span class="eyebrow" data-reveal>Vì sao có SKILL SWAP</span>
+      <h2 data-reveal style="margin:1.2rem 0">Sinh viên không thiếu mong muốn học, chỉ thiếu <em>người đồng hành</em>.</h2>
+      <p class="lead" data-reveal>Khảo sát trực tuyến với sinh viên ULIS (18–22/10/2026) cho thấy nhu cầu học kỹ năng rất lớn, nhưng rào cản nằm ở việc thiếu kết nối, thiếu môi trường thực hành và thiếu tự tin.</p>
+      <div class="photo" data-reveal="clip"><img class="parallax" src="assets/books.jpg" alt="Chồng sách nhiều màu"></div>
+    </div>
+    <div>
+      <div class="stat" data-reveal><span class="num" data-count="63">0<sup>%</sup></span><p>gặp khó vì thiếu người hướng dẫn / người học phù hợp</p><div class="bar"><i style="--w:63%"></i></div></div>
+      <div class="stat" data-reveal><span class="num" data-count="52.2">0<sup>%</sup></span><p>lo ngại về trình độ của bản thân</p><div class="bar"><i style="--w:52.2%"></i></div></div>
+      <div class="stat" data-reveal><span class="num" data-count="43.5">0<sup>%</sup></span><p>gặp trở ngại về thời gian hoặc động lực</p><div class="bar"><i style="--w:43.5%"></i></div></div>
+      <div class="stat alt" data-reveal><span class="num" data-count="71.7">0<sup>%</sup></span><p>muốn học kỹ năng phục vụ công việc & nghề nghiệp</p><div class="bar"><i style="--w:71.7%"></i></div></div>
+      <div class="stat alt" data-reveal><span class="num" data-count="73.9">0<sup>%</sup></span><p>tự tin có thể chia sẻ kỹ năng ngoại ngữ</p><div class="bar"><i style="--w:73.9%"></i></div></div>
+      <div class="stat alt" data-reveal><span class="num" data-count="69.6">0<sup>%</sup></span><p>muốn được thực hành & nhận phản hồi trực tiếp</p><div class="bar"><i style="--w:69.6%"></i></div></div>
+      <p class="big-quote" data-reveal>“Nếu mỗi sinh viên đều có thể trở thành người dạy và người học thì sao?”</p>
+      <p class="note" data-reveal>Nguồn: khảo sát Google Form của Nhóm 80, N = 46 phản hồi hợp lệ. Kết quả là căn cứ ban đầu cho giai đoạn thử nghiệm (MVP), chưa đại diện cho toàn bộ sinh viên ULIS.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BAND -->
+<section class="band">
+  <img class="band-img" src="assets/grad.jpg" alt="Sinh viên tung mũ tốt nghiệp">
+  <div class="in">
+    <h2 data-reveal>Mỗi người đều có một kỹ năng <em>đáng chia sẻ.</em></h2>
+    <p data-reveal>Bằng cách trao đổi kiến thức và kinh nghiệm, sinh viên học hỏi lẫn nhau, phát triển bản thân và mở rộng kết nối, miễn phí.</p>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="sec benefits" id="loi-ich">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-reveal>Lợi ích</span>
+      <h2 data-reveal>Vừa là người dạy,<br>vừa là <em>người học</em>.</h2>
+      <p class="lead" data-reveal>Thay vì chỉ học qua khoá học trả phí, bạn đổi kỹ năng mình biết lấy kỹ năng mình muốn học, với một người bạn cùng trường.</p>
+    </div>
+    <div class="ben-grid">
+      <article class="ben" data-reveal><span class="k">01</span><h3>Kết nối đúng nhu cầu</h3><p>Ghép cặp dựa trên kỹ năng “đang có” và “muốn học”, không còn bài đăng tìm người trôi mất.</p></article>
+      <article class="ben" data-reveal><span class="k">02</span><h3>Học đi đôi với thực hành</h3><p>Buổi trao đổi theo cặp hoặc nhóm nhỏ, có mục tiêu cụ thể và phản hồi trực tiếp.</p></article>
+      <article class="ben" data-reveal><span class="k">03</span><h3>Trao đổi hai chiều</h3><p>Ai cũng vừa dạy vừa học, giảm áp lực “mình chưa đủ giỏi” và tự tin chia sẻ giá trị bản thân.</p></article>
+      <article class="ben" data-reveal><span class="k">04</span><h3>Miễn phí, tích điểm</h3><p>Không trả phí từng buổi. Chia sẻ để nhận Skill Point, dùng điểm để học kỹ năng khác.</p></article>
+    </div>
+    <div class="ben-photo">
+      <div class="photo" data-reveal="clip"><img class="parallax" src="assets/study.jpg" alt="Sinh viên học nhóm trong thư viện"></div>
+      <div class="photo" data-reveal="clip"><img class="parallax" src="assets/table.jpg" alt="Bàn làm việc nhóm với nhiều laptop"></div>
+      <div class="photo" data-reveal="clip"><img class="parallax" src="assets/notes.jpg" alt="Sinh viên ghi chép"></div>
+      <div class="quote-card" data-reveal>
+        <p>“Một bạn giỏi Canva hướng dẫn bạn khác, đổi lại được học tiếng Hàn. Một bạn biết dựng video, đổi lại được luyện thuyết trình.”</p>
+        <span>Ví dụ trao đổi trên SKILL SWAP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-reveal>Khác biệt</span>
+      <h2 data-reveal>Điều mạng xã hội & CLB <em>chưa làm tốt</em></h2>
+      <p class="lead" data-reveal>Các kênh hiện có giúp sinh viên kết nối, nhưng chủ yếu qua bài đăng tìm người hoặc sinh hoạt theo chủ đề cố định.</p>
+    </div>
+    <div class="compare" data-reveal>
+      <div class="crow head"><div>Tiêu chí</div><div>Mạng xã hội</div><div>Câu lạc bộ</div><div>SKILL SWAP</div></div>
+      <div class="crow"><div>Kết nối đúng nhu cầu</div><div class="x">Phụ thuộc thuật toán; bài đăng dễ trôi, khó biết ai phù hợp</div><div class="x">Theo chủ đề cố định, ít lựa chọn kỹ năng</div><div>Ghép cặp theo kỹ năng “biết” và “muốn học”</div></div>
+      <div class="crow"><div>Học đi đôi với thực hành</div><div class="x">Thường dừng ở hỏi đáp, chia sẻ tài liệu</div><div class="x">Có hoạt động nhưng theo kế hoạch chung, ít cá nhân hoá</div><div>Buổi trao đổi theo cặp/nhóm nhỏ, thực hành trực tiếp</div></div>
+      <div class="crow"><div>Trao đổi hai chiều</div><div class="x">Thường một chiều (một người hỏi, nhiều người trả lời)</div><div class="x">Người dạy và người học tách biệt</div><div>Mỗi người vừa là người dạy, vừa là người học</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3D ORBIT -->
+<section class="orbit" id="trao-doi">
+  <div class="orbit-grid">
+    <div id="three" aria-label="Mô hình 3D: hai ngôi sao xoay quanh nhau, tượng trưng cho hai người trao đổi kỹ năng" role="img"><span class="hint">Kéo để xoay mô hình</span></div>
+    <div class="orbit-text">
+      <span class="eyebrow" data-reveal>Cơ chế trao đổi</span>
+      <h2 data-reveal>Hai ngôi sao,<br>một vòng <em>trao đổi.</em></h2>
+      <p class="lead" data-reveal>Mỗi buổi SKILL SWAP là hai người xoay quanh nhau: lần này bạn dạy, lần sau bạn học. Không ai đứng ngoài, không ai chỉ nhận một chiều.</p>
+      <div class="pair" id="pair" data-reveal>
+        <div class="give"><small>Bạn trao</small><b id="pGive">Thiết kế Canva</b></div>
+        <span class="x">⇄</span>
+        <div class="get"><small>Bạn nhận</small><b id="pGet">Giao tiếp tiếng Hàn</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps" id="quy-trinh">
+  <div class="steps-pin" id="stepsPin">
+    <div class="wrap sec-head">
+      <span class="eyebrow" data-reveal>Quy trình</span>
+      <h2 data-reveal>6 bước để đổi <em>một kỹ năng</em></h2>
+      <p class="lead" data-reveal>Đăng ký → Chọn kỹ năng → Ghép nối → Trao đổi → Đánh giá → Tích điểm.</p>
+    </div>
+    <div class="steps-track" id="stepsTrack">
+      <article class="step"><span class="n">01</span><h3>Đăng ký</h3><p>Tạo tài khoản và xác thực email sinh viên.</p><ul><li>Họ tên, ngày sinh</li><li>Mã số sinh viên</li><li>Ngành & khoa đang học</li></ul><span class="tag">Tặng 2 Skill Points</span></article>
+      <article class="step"><span class="n">02</span><h3>Chọn kỹ năng</h3><p>Khai báo kỹ năng có thể chia sẻ kèm minh chứng: chứng chỉ, sản phẩm, portfolio hoặc mô tả kinh nghiệm. Chọn kỹ năng bạn muốn học.</p><span class="tag">Có minh chứng</span></article>
+      <article class="step img"><div class="photo"><img src="assets/coding.jpg" alt="Hai sinh viên thực hành cùng nhau trên laptop"></div></article>
+      <article class="step"><span class="n">03</span><h3>Ghép nối</h3><p>Hệ thống đề xuất người có kỹ năng phù hợp. Chưa có ai? Kỹ năng được lưu vào <b>ngân hàng kỹ năng</b> và gợi ý ngay khi có người cần.</p><span class="tag">Gợi ý tự động</span></article>
+      <article class="step"><span class="n">04</span><h3>Trao đổi</h3><p>Hai bên có <b>48 giờ</b> để thống nhất thời gian, hình thức và mục tiêu buổi học, rồi cùng thực hành.</p><span class="tag">Online / Offline</span></article>
+      <article class="step img"><div class="photo"><img src="assets/lecture.jpg" alt="Buổi workshop chia sẻ kỹ năng"></div></article>
+      <article class="step"><span class="n">05</span><h3>Đánh giá</h3><p>Hai bên đánh giá chéo kèm minh chứng buổi học: nội dung, sự nhiệt tình, độ nghiêm túc và góp ý cải thiện.</p><span class="tag">Đánh giá chéo</span></article>
+      <article class="step"><span class="n">06</span><h3>Tích điểm</h3><p>Buổi chia sẻ được xác nhận = <b>+1 Skill Point</b>. Dùng điểm để đăng ký học kỹ năng khác.</p><span class="tag">+1 Skill Point</span></article>
+    </div>
+    <div class="steps-progress"><i id="stepsBar"></i></div>
+    <p class="warn">Lưu ý: SKILL SWAP dành cho kỹ năng phù hợp học ngang hàng (Canva, Excel cơ bản, thiết kế slide, dựng video, giao tiếp ngoại ngữ, thuyết trình, kỹ năng học tập…). Không cung cấp tư vấn chuyên môn rủi ro cao như y tế, pháp lý hay tài chính.</p>
+  </div>
+</section>
+
+<!-- SKILL POINT -->
+<section class="sec sp" id="skill-point">
+  <div class="wrap sp-grid">
+    <div>
+      <span class="eyebrow" data-reveal>Skill Point</span>
+      <h2 data-reveal style="margin:1.2rem 0">Không cần tiền.<br>Chỉ cần <em>một kỹ năng.</em></h2>
+      <p class="lead" data-reveal style="margin-bottom:2.2rem">Bấm thử để xem ví Skill Point vận hành: điểm được tạm giữ khi ghép nối và chỉ chuyển cho người chia sẻ khi buổi học hoàn thành.</p>
+      <div class="wallet" data-reveal id="wallet">
+        <div class="lbl">Ví Skill Point của bạn</div>
+        <div class="pts"><b id="pts">2</b><span>điểm</span></div>
+        <div class="held" id="held">Điểm khởi đầu khi đăng ký tài khoản</div>
+        <div class="actions">
+          <button data-act="share">+ Chia sẻ 1 buổi</button>
+          <button data-act="book">Đăng ký học (tạm giữ 1)</button>
+          <button data-act="done">Hoàn thành buổi học</button>
+          <button data-act="reset">Đặt lại</button>
+        </div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+    <div>
+      <div class="rules">
+        <div class="rule" data-reveal><h4><span>+2</span>Điểm khởi đầu</h4><p>Mỗi sinh viên được tặng sẵn 2 Skill Points khi đăng ký tài khoản.</p></div>
+        <div class="rule" data-reveal><h4><span>+1</span>Cách tính điểm</h4><p>Hoàn thành một buổi chia sẻ kỹ năng được xác nhận nhận 1 Skill Point.</p></div>
+        <div class="rule" data-reveal><h4><span>→</span>Sử dụng điểm</h4><p>Dùng điểm tích luỹ để đăng ký một buổi học kỹ năng khác.</p></div>
+        <div class="rule" data-reveal><h4><span>‖</span>Cơ chế tạm giữ</h4><p>Sau khi ghép nối, điểm được tạm giữ đến khi hai bên hoàn thành buổi trao đổi mới cộng cho người chia sẻ.</p></div>
+        <div class="rule" data-reveal><h4><span class="neg">−1</span>Vắng mặt</h4><p>Đăng ký nhưng không tham gia bị trừ 1 điểm (trừ trường hợp khẩn cấp, sức khoẻ có minh chứng).</p></div>
+        <div class="rule" data-reveal><h4><span>∞</span>Không hết hạn</h4><p>Điểm được bảo lưu trong tài khoản, dùng bất cứ khi nào bạn tìm được kỹ năng phù hợp.</p></div>
+      </div>
+      <div class="photo sp-photo" data-reveal="clip"><img class="parallax" src="assets/desk.jpg" alt="Góc học tập với laptop và sổ tay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIA -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-reveal>Khoảnh khắc SKILL SWAP</span>
+      <h2 data-reveal>Học cùng nhau <em>có gì vui?</em></h2>
+      <p class="lead" data-reveal>Buổi học online, workshop, học nhóm nhỏ: mỗi buổi trao đổi là một cách học khác nhau.</p>
+    </div>
+    <div class="media-grid">
+      <figure class="m v" data-reveal="clip">
+        <video id="vid" src="assets/video.mp4" poster="assets/video-poster.jpg" muted loop playsinline preload="metadata" aria-label="Video minh hoạ làm việc nhóm"></video>
+        <button class="play" id="playBtn"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><span>Xem buổi trao đổi</span></button>
+      </figure>
+      <figure class="m a" data-reveal="clip"><img src="assets/present.jpg" alt="Sinh viên thuyết trình trước nhóm"><figcaption>Luyện thuyết trình</figcaption></figure>
+      <div class="m b" data-reveal><strong>Canva · Excel · Slide</strong><span>Video · Ngoại ngữ · Học bổng</span></div>
+      <figure class="m c" data-reveal="clip"><img src="assets/online.jpg" alt="Buổi học trực tuyến qua video call"><figcaption>Buổi học online</figcaption></figure>
+      <figure class="m d" data-reveal="clip"><img src="assets/workshop.jpg" alt="Workshop chia sẻ kỹ năng"><figcaption>Workshop & toạ đàm</figcaption></figure>
+      <figure class="m e" data-reveal="clip"><img src="assets/class.jpg" alt="Sinh viên học tập trong lớp"><figcaption>Học nhóm nhỏ</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap sec-head">
+    <span class="eyebrow" data-reveal>Phản hồi</span>
+    <h2 data-reveal>Sinh viên nói gì về <em>SKILL SWAP</em></h2>
+    <p class="note" data-reveal>* Phản hồi minh hoạ cho giai đoạn thử nghiệm, sẽ được thay bằng đánh giá thực tế khi có sự đồng ý của người tham gia.</p>
+  </div>
+  <div class="tst" data-reveal><div class="tst-track" id="tst"></div></div>
+</section>
+
+<!-- REGISTER -->
+<section class="sec register" id="dang-ky">
+  <div class="wrap reg-grid">
+    <div class="reg-side">
+      <span class="eyebrow" data-reveal>Mở đăng ký</span>
+      <h2 data-reveal>Bạn muốn trao đổi <em>kỹ năng nào?</em></h2>
+      <p class="lead" data-reveal style="color:var(--violet)">Đăng ký cả kỹ năng muốn chia sẻ lẫn kỹ năng muốn học. Không cần là chuyên gia, chỉ cần sẵn lòng chia sẻ.</p>
+      <ol>
+        <li data-reveal>Dành cho sinh viên Trường ĐH Ngoại ngữ – ĐHQGHN</li>
+        <li data-reveal>Nhận ngay 2 Skill Points khi tài khoản được xác minh</li>
+        <li data-reveal>Thử nghiệm 2–3 tuần theo nhóm nhỏ, online hoặc offline</li>
+      </ol>
+      <div class="reg-photos">
+        <div class="photo" data-reveal="clip"><img class="parallax" src="assets/friends.jpg" alt="Nhóm bạn sinh viên khoác vai nhau"></div>
+        <div class="photo" data-reveal="clip"><img class="parallax" src="assets/learn.jpg" alt="Bảng chữ Love to learn"></div>
+      </div>
+    </div>
+    <form class="card" id="regForm" novalidate data-reveal>
+      <h3>Phiếu đăng ký thành viên</h3>
+      <div class="fgrid">
+        <div class="field"><label for="f-name">Họ và tên *</label><input id="f-name" name="name" autocomplete="name" placeholder="Nguyễn Văn A" required><span class="msg">Vui lòng nhập họ tên.</span></div>
+        <div class="field"><label for="f-id">Mã số sinh viên *</label><input id="f-id" name="sid" inputmode="numeric" placeholder="25040xxx" required pattern="\d{8}"><span class="msg">MSSV gồm 8 chữ số.</span></div>
+        <div class="field"><label for="f-mail">Email sinh viên *</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="mssv@vnu.edu.vn" required><span class="msg">Email chưa hợp lệ.</span></div>
+        <div class="field"><label for="f-fac">Khoa *</label>
+          <select id="f-fac" name="faculty" required>
+            <option value="">Chọn khoa</option>
+            <option>Ngôn ngữ & Văn hoá Anh</option><option>Ngôn ngữ & Văn hoá Hàn Quốc</option><option>Ngôn ngữ & Văn hoá Nhật Bản</option><option>Ngôn ngữ & Văn hoá Trung Quốc</option><option>Ngôn ngữ & Văn hoá Pháp</option><option>Ngôn ngữ & Văn hoá Đức</option><option>Ngôn ngữ & Văn hoá Nga</option><option>Ngôn ngữ & Văn hoá Ả Rập</option><option>Khoa khác</option>
+          </select><span class="msg">Vui lòng chọn khoa.</span></div>
+      </div>
+      <div class="field" data-group="give"><span class="lb">Kỹ năng bạn có thể chia sẻ *</span><div class="chips" id="giveChips"></div><span class="msg">Chọn ít nhất 1 kỹ năng.</span></div>
+      <div class="field" data-group="learn"><span class="lb">Kỹ năng bạn muốn học *</span><div class="chips learn" id="learnChips"></div><span class="msg">Chọn ít nhất 1 kỹ năng.</span></div>
+      <div class="fgrid">
+        <div class="field"><label for="f-mode">Hình thức mong muốn</label><select id="f-mode" name="mode"><option>Online</option><option>Offline tại trường</option><option>Linh hoạt</option></select></div>
+        <div class="field"><label for="f-proof">Minh chứng (link portfolio, nếu có)</label><input id="f-proof" name="proof" type="url" placeholder="https://…"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="f-ok" required> Tôi đồng ý để nhóm SKILL SWAP dùng thông tin này cho việc xác minh và ghép nối.</label>
+      <button class="btn btn-primary magnetic" type="submit">Gửi đăng ký <span class="arr">→</span></button>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow" data-reveal>Hỏi đáp</span>
+      <h2 data-reveal style="margin-top:1.2rem">Còn <em>băn khoăn?</em></h2>
+      <p class="lead" data-reveal style="margin-top:1rem">Những câu hỏi thường gặp nhất trước khi tham gia.</p>
+      <div class="photo" data-reveal="clip"><img class="parallax" src="assets/library.jpg" alt="Sinh viên trong thư viện"></div>
+    </div>
+    <div id="faqList">
+      <div class="qa open" data-reveal><button aria-expanded="true">Mình chưa giỏi lắm, có tham gia được không?<span class="pm"></span></button><div class="ans"><div><p>Được! Không cần là chuyên gia mới được chia sẻ. Bạn có thể chia sẻ từ kiến thức và kinh nghiệm thực tế; mục tiêu mỗi buổi được hai bên thống nhất cho phù hợp.</p></div></div></div>
+      <div class="qa" data-reveal><button aria-expanded="false">Tham gia có mất phí không?<span class="pm"></span></button><div class="ans"><div><p>Không. Việc tham gia không yêu cầu thanh toán cho từng buổi trao đổi. Bạn dùng Skill Point, tích luỹ khi chia sẻ, để đăng ký học kỹ năng khác.</p></div></div></div>
+      <div class="qa" data-reveal><button aria-expanded="false">Nếu không tìm được người dạy kỹ năng mình cần?<span class="pm"></span></button><div class="ans"><div><p>Nền tảng sẽ thông báo tới toàn bộ thành viên để tìm người có kỹ năng đó. Nếu nhiều bạn cùng cần mà chưa ai chia sẻ, SKILL SWAP có thể mời sinh viên giỏi từ các trường thành viên ĐHQGHN tổ chức workshop hoặc toạ đàm.</p></div></div></div>
+      <div class="qa" data-reveal><button aria-expanded="false">Nếu hai bên không thống nhất được lịch học?<span class="pm"></span></button><div class="ans"><div><p>Sau khi ghép nối, hai bên có 48 giờ để thống nhất. Nếu không đạt được thống nhất, người học cung cấp minh chứng để được hỗ trợ tìm người ghép nối mới.</p></div></div></div>
+      <div class="qa" data-reveal><button aria-expanded="false">Những kỹ năng nào được trao đổi?<span class="pm"></span></button><div class="ans"><div><p>Các kỹ năng phù hợp học ngang hàng như Canva, Excel cơ bản, thiết kế slide, dựng video, giao tiếp ngoại ngữ, thuyết trình và kỹ năng học tập. Không bao gồm tư vấn y tế, pháp lý hoặc tài chính.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec contact" id="lien-he">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>Liên hệ</span>
+    <h2 class="big-cta" data-reveal>Trao điều mình giỏi,<br>học điều <em>mình thích.</em></h2>
+    <div class="c-grid">
+      <div class="c-list" data-reveal>
+        <a href="tel:0382949218"><small>Điện thoại</small><b>0382 949 218<span class="sub">Trần Thị Lâm Minh, Trưởng nhóm</span></b></a>
+        <a href="mailto:Trantlamminh@gmail.com"><small>Email</small><b>Trantlamminh@gmail.com</b></a>
+        <a href="#" aria-label="Fanpage SKILL SWAP (đang cập nhật)"><small>Fanpage</small><b>SKILL SWAP – ULIS<span class="sub">Nhóm cộng đồng sinh viên ĐHNN</span></b></a>
+        <div><small>Địa chỉ</small><b>Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội</b></div>
+      </div>
+      <div data-reveal>
+        <div class="c-list"><div><small>Thực hiện</small><b>Nhóm 80, CNTT&TT 2026</b></div></div>
+        <div class="team-list">
+          <span class="lead-m">Trần Thị Lâm Minh</span><span>Vũ Tuệ Minh</span><span>Dương Kim Thảo My</span><span>Lã Hà My</span><span>Vũ Quang Minh</span><span>Trần Tuệ Minh</span><span>Trịnh Thị Ngọc Minh</span>
+        </div>
+      </div>
+      <div class="map-col" data-reveal>
+        <div class="map"><iframe title="Bản đồ Trường Đại học Ngoại ngữ – ĐHQGHN" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20Ngo%E1%BA%A1i%20ng%E1%BB%AF%20%C4%90HQGHN%2C%202%20Ph%E1%BA%A1m%20V%C4%83n%20%C4%90%E1%BB%93ng&output=embed"></iframe></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="footer-word" aria-hidden="true"><span>SKILL SWAP</span></div>
+<footer>
+  <div class="wrap">
+    <span>© 2026 SKILL SWAP · Nhóm 80 – Trường Đại học Ngoại ngữ, ĐHQGHN</span>
+    <span>Ảnh & video: Unsplash, Pexels (miễn phí)</span>
+    <a href="#top">Lên đầu trang ↑</a>
+  </div>
+</footer>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <div class="coin">+2</div>
+    <h3 id="mTitle">Đăng ký thành công!</h3>
+    <p id="mText">Cảm ơn bạn. Nhóm sẽ xác minh email sinh viên và gửi gợi ý ghép nối sớm nhất.</p>
+    <button class="btn btn-primary" id="mClose">Tuyệt vời <span class="arr">→</span></button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasGsap = !!window.gsap && !!window.ScrollTrigger && !reduce;
+if (hasGsap) document.documentElement.classList.add('anim');
+
+/* ---------- content builders ---------- */
+const skills = ['Thiết kế Canva','Excel cơ bản','Thiết kế slide','Chỉnh sửa video','Giao tiếp tiếng Anh','Tiếng Hàn','Tiếng Nhật','Tiếng Trung','Thuyết trình','Kỹ năng học tập','Tìm học bổng','Viết CV'];
+const mqItems = skills.map(s => `<span>${s}</span>`).join('');
+$('#mq').innerHTML = mqItems + mqItems;
+const chips = (id, name) => $(id).innerHTML = skills.map(s => `<label><input type="checkbox" name="${name}" value="${s}"><span>${s}</span></label>`).join('');
+chips('#giveChips', 'give'); chips('#learnChips', 'learn');
+
+const reviews = [
+  ['Thu Hà','SV năm 2 · Khoa Anh','Canva ⇄ Tiếng Hàn','Mình dạy Canva và được một bạn khoa Hàn kèm phát âm. Học theo cặp nên không ngại hỏi, tiến bộ rõ sau 3 buổi.'],
+  ['Minh Quân','SV năm 3 · Khoa Nhật','Video ⇄ Thuyết trình','Trước đây mình nghĩ phải giỏi lắm mới dạy được. Hoá ra chia sẻ kinh nghiệm dựng video cũng giúp được bạn khác.'],
+  ['Phương Linh','SV năm 1 · Khoa Trung','Excel ⇄ Giao tiếp TA','Cơ chế Skill Point rất công bằng. Mình tích điểm từ buổi dạy Excel rồi dùng để đăng ký luyện speaking.'],
+  ['Gia Bảo','SV năm 2 · Khoa Pháp','Slide ⇄ Học bổng','48 giờ để chốt lịch giúp hai bên chủ động. Buổi học có mục tiêu rõ nên rất gọn mà hiệu quả.'],
+  ['Khánh Vy','SV năm 4 · Khoa Đức','Thuyết trình ⇄ Canva','Được đánh giá chéo sau buổi học nên mình biết chỗ cần cải thiện khi chia sẻ. Một trải nghiệm rất dễ thương!']
+];
+const card = r => `<article class="tcard"><span class="swap">${r[2]}</span><p>“${r[3]}”</p><div class="who"><span><b>${r[0]}</b><small>${r[1]}</small></span></div></article>`;
+$('#tst').innerHTML = reviews.map(card).join('') + reviews.map(card).join('');
+
+/* ---------- 3D section pair text (synced loosely with the orbit) ---------- */
+const pairs = [['Thiết kế Canva','Giao tiếp tiếng Hàn'],['Chỉnh sửa video','Thuyết trình'],['Excel cơ bản','Giao tiếp tiếng Anh'],['Thiết kế slide','Tìm học bổng'],['Tiếng Nhật','Kỹ năng học tập']];
+let pi = 0;
+setInterval(() => {
+  const el = $('#pair'); el.classList.add('out');
+  setTimeout(() => { pi = (pi + 1) % pairs.length; $('#pGive').textContent = pairs[pi][0]; $('#pGet').textContent = pairs[pi][1]; el.classList.remove('out'); }, 420);
+}, 3200);
+
+/* ---------- nav, menu, progress ---------- */
+const nav = $('#nav'); let lastY = 0;
+const onScroll = y => {
+  nav.classList.toggle('scrolled', y > 20);
+  nav.classList.toggle('hide', y > lastY && y > 400 && !document.body.classList.contains('menu-open'));
+  lastY = y;
+  const h = document.documentElement.scrollHeight - innerHeight;
+  $('#progress').style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+};
+$('#burger').addEventListener('click', () => {
+  const open = document.body.classList.toggle('menu-open');
+  $('#burger').setAttribute('aria-expanded', open);
+  lenis && (open ? lenis.stop() : lenis.start());
+});
+$$('#mmenu a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu-open'); lenis && lenis.start(); }));
+
+/* ---------- smooth scroll ---------- */
+let lenis = null;
+if (hasGsap && window.Lenis) {
+  lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+  lenis.on('scroll', ScrollTrigger.update);
+  lenis.on('scroll', e => onScroll(e.scroll));
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+} else addEventListener('scroll', () => onScroll(scrollY), { passive: true });
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href'); if (id.length < 2) return;
+  const t = $(id); if (!t) return; e.preventDefault();
+  lenis ? lenis.scrollTo(t, { offset: id === '#top' ? 0 : -60 }) : t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+}));
+
+/* ---------- FAQ ---------- */
+$$('.qa button').forEach(b => b.addEventListener('click', () => {
+  const qa = b.parentElement, open = !qa.classList.contains('open');
+  $$('.qa').forEach(q => { q.classList.remove('open'); $('button', q).setAttribute('aria-expanded', 'false'); });
+  if (open) { qa.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 650);
+}));
+
+/* ---------- video ---------- */
+const vid = $('#vid'), playBtn = $('#playBtn');
+playBtn.addEventListener('click', () => {
+  if (vid.paused) { vid.play(); playBtn.querySelector('span').textContent = 'Tạm dừng'; }
+  else { vid.pause(); playBtn.querySelector('span').textContent = 'Xem buổi trao đổi'; }
+});
+
+/* ---------- Skill Point wallet ---------- */
+let pts = 2, held = 0;
+const ptsEl = $('#pts'), heldEl = $('#held'), logEl = $('#log');
+const log = msg => { logEl.innerHTML = `<div>${msg}</div>` + logEl.innerHTML; while (logEl.children.length > 2) logEl.lastChild.remove(); };
+const pop = (txt, btn) => {
+  const w = $('#wallet').getBoundingClientRect(), b = btn.getBoundingClientRect();
+  const p = document.createElement('span'); p.className = 'pop'; p.textContent = txt;
+  p.style.left = (b.left - w.left + 24) + 'px'; p.style.top = (b.top - w.top - 10) + 'px';
+  $('#wallet').appendChild(p);
+  p.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-50px)' }], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = () => p.remove();
+};
+const render = () => {
+  ptsEl.textContent = pts;
+  ptsEl.animate([{ transform: 'translateY(-12px)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 500, easing: 'cubic-bezier(.22,1,.36,1)' });
+  heldEl.textContent = held ? `Đang tạm giữ ${held} điểm cho buổi học đã ghép nối` : 'Không có điểm đang tạm giữ';
+};
+$$('.wallet [data-act]').forEach(b => b.addEventListener('click', () => {
+  const a = b.dataset.act;
+  if (a === 'share') { pts++; pop('+1', b); log('Buổi chia sẻ được xác nhận: +1 Skill Point'); }
+  if (a === 'book') { if (pts < 1) { log('Chưa đủ điểm, hãy chia sẻ một buổi để tích thêm.'); return; } pts--; held++; pop('−1', b); log('Ghép nối thành công, 1 điểm được tạm giữ.'); }
+  if (a === 'done') { if (!held) { log('Chưa có buổi học nào đang chờ hoàn thành.'); return; } held--; log('Buổi học hoàn thành, điểm tạm giữ đã chuyển cho người chia sẻ.'); }
+  if (a === 'reset') { pts = 2; held = 0; logEl.innerHTML = ''; }
+  render();
+}));
+
+/* ---------- Form ---------- */
+const form = $('#regForm');
+const setErr = (el, bad) => el.closest('.field').classList.toggle('err', bad);
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  let ok = true;
+  ['#f-name', '#f-id', '#f-mail', '#f-fac'].forEach(s => { const el = $(s); const bad = !el.value.trim() || !el.checkValidity(); setErr(el, bad); ok = ok && !bad; });
+  ['give', 'learn'].forEach(g => { const bad = !$$(`input[name=${g}]:checked`, form).length; $(`[data-group=${g}]`).classList.toggle('err', bad); ok = ok && !bad; });
+  const agree = $('#f-ok'); if (!agree.checked) { ok = false; agree.parentElement.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 350 }); }
+  if (!ok) { const f = $('.field.err', form); f && f.querySelector('input,select')?.focus(); return; }
+  // shortcut: no backend yet — brief plans Google Forms for data; wire the form's action to it before launch.
+  const give = $$('input[name=give]:checked', form).map(i => i.value), learn = $$('input[name=learn]:checked', form).map(i => i.value);
+  $('#mText').textContent = `Cảm ơn ${$('#f-name').value.trim()}! Bạn có thể chia sẻ “${give[0]}” và muốn học “${learn[0]}”. Nhóm sẽ xác minh email sinh viên và gửi gợi ý ghép nối sớm nhất.`;
+  $('#modal').classList.add('show'); lenis && lenis.stop();
+  confetti(); form.reset();
+});
+form.addEventListener('input', e => { const f = e.target.closest('.field'); f && f.classList.remove('err'); });
+const closeModal = () => { $('#modal').classList.remove('show'); lenis && lenis.start(); };
+$('#mClose').addEventListener('click', closeModal);
+$('#modal').addEventListener('click', e => e.target.id === 'modal' && closeModal());
+addEventListener('keydown', e => e.key === 'Escape' && closeModal());
+function confetti() {
+  if (reduce) return;
+  const cols = ['#3E4B8E', '#F6E0B6', '#A6BCC9', '#3D1534', '#FFF4EB'];
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement('i'); c.className = 'confetti'; c.style.background = cols[i % 5];
+    c.style.left = innerWidth / 2 + 'px'; c.style.top = innerHeight / 2 + 'px'; document.body.appendChild(c);
+    const a = Math.random() * Math.PI * 2, d = 160 + Math.random() * 260;
+    c.animate([{ transform: 'translate(0,0) scale(.4) rotate(0)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 120}px) scale(${.8 + Math.random()}) rotate(${Math.random() * 720}deg)`, opacity: 0 }], { duration: 1400 + Math.random() * 600, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = () => c.remove();
+  }
+}
+
+/* ---------- Magnetic buttons ---------- */
+if (matchMedia('(hover:hover)').matches && !reduce) $$('.magnetic').forEach(b => {
+  b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .15}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+  b.addEventListener('mouseleave', () => b.style.transform = '');
+});
+
+/* ---------- Loader + GSAP animations ---------- */
+const loader = $('#loader');
+if (!hasGsap) {
+  loader.remove();
+  $$('.stat .num').forEach(n => n.innerHTML = n.dataset.count.replace('.', ',') + '<sup>%</sup>');
+  return;
+}
+gsap.registerPlugin(ScrollTrigger);
+lenis && lenis.stop();
+const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
+intro.from('#loader .ld-txt span', { yPercent: 110, duration: 1 })
+  .to('#loader .ld-bar i', { width: '100%', duration: 1.1, ease: 'power2.inOut' }, '-=.6')
+  .to('#loader', { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' })
+  .set('#loader', { display: 'none' })
+  .to('.hero h1 .ln>span', { y: 0, duration: 1.3, stagger: .09 }, '-=.55')
+  .to('.collage .photo', { clipPath: 'inset(0% 0 0 0)', duration: 1.4, stagger: .14, ease: 'expo.inOut' }, '<')
+  .to('.collage .photo img', { scale: 1, duration: 1.8, stagger: .14 }, '<')
+  .to('.hero [data-hero]', { opacity: 1, y: 0, duration: 1, stagger: .1 }, '<.3')
+  .add(() => lenis && lenis.start());
+
+ScrollTrigger.batch('[data-reveal]:not([data-reveal="clip"])', {
+  start: 'top 88%', once: true,
+  onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: .08, overwrite: true })
+});
+ScrollTrigger.batch('[data-reveal="clip"]', {
+  start: 'top 88%', once: true,
+  onEnter: els => gsap.to(els, { clipPath: 'inset(0% 0 0 0)', duration: 1.4, ease: 'expo.inOut', stagger: .12 })
+});
+
+gsap.to('.collage', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+$$('img.parallax').forEach(img => gsap.fromTo(img, { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+gsap.fromTo('.band-img', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+const mq = $('.marquee .track'); const skew = gsap.quickTo(mq, 'skewX', { duration: .5, ease: 'power3' });
+ScrollTrigger.create({ onUpdate: s => skew(gsap.utils.clamp(-8, 8, s.getVelocity() / -250)) });
+
+$$('.stat').forEach(st => {
+  const n = $('.num', st), target = parseFloat(n.dataset.count), bar = $('.bar i', st), o = { v: 0 };
+  gsap.set(bar, { scaleX: 0 });
+  ScrollTrigger.create({ trigger: st, start: 'top 85%', once: true, onEnter: () => {
+    gsap.to(o, { v: target, duration: 1.8, ease: 'expo.out', onUpdate: () => n.innerHTML = (target % 1 ? o.v.toFixed(1) : Math.round(o.v)).toString().replace('.', ',') + '<sup>%</sup>' });
+    gsap.to(bar, { scaleX: 1, duration: 1.8, ease: 'expo.out', delay: .1 });
+  }});
+});
+
+gsap.from('.crow:not(.head)', { opacity: 0, y: 20, stagger: .12, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.compare', start: 'top 80%' } });
+
+const mm = gsap.matchMedia();
+mm.add('(min-width: 901px)', () => {
+  const track = $('#stepsTrack');
+  const dist = () => track.scrollWidth - innerWidth;
+  const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#stepsPin', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
+  gsap.to('#stepsBar', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#stepsPin', start: 'top top', end: () => '+=' + dist(), scrub: true } });
+  $$('.step').forEach(s => gsap.from(s, { opacity: .2, y: 30, ease: 'none', scrollTrigger: { trigger: s, containerAnimation: tw, start: 'left 100%', end: 'left 70%', scrub: true } }));
+});
+mm.add('(max-width: 900px)', () => {
+  $$('.step').forEach(s => gsap.from(s, { opacity: 0, y: 40, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 88%' } }));
+});
+
+gsap.from('.footer-word span', { yPercent: 35, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.footer-word', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+
+ScrollTrigger.create({ trigger: '#vid', start: 'top 75%', end: 'bottom 20%', onEnter: () => vid.play().catch(() => {}), onEnterBack: () => vid.play().catch(() => {}), onLeave: () => vid.pause(), onLeaveBack: () => vid.pause() });
+
+addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+
+<!-- 3D: two extruded sparkle stars orbiting each other (Three.js) -->
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const host = document.getElementById('three');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+catch (e) { host.querySelector('.hint').textContent = 'Trình duyệt không hỗ trợ WebGL'; throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+host.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
+camera.position.set(0, 0, 11);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+const key = new THREE.DirectionalLight(0xfff1dc, 2.2); key.position.set(4, 5, 6); scene.add(key);
+const rim = new THREE.PointLight(0xa6bcc9, 30, 20); rim.position.set(-5, -2, -3); scene.add(rim);
+
+// 4-point sparkle, same silhouette as the logo
+function sparkle(r, k = .12) {
+  const s = new THREE.Shape(), c = r * k;
+  s.moveTo(0, r);
+  s.quadraticCurveTo(c, c, r, 0); s.quadraticCurveTo(c, -c, 0, -r);
+  s.quadraticCurveTo(-c, -c, -r, 0); s.quadraticCurveTo(-c, c, 0, r);
+  return s;
+}
+const geo = new THREE.ExtrudeGeometry(sparkle(1.25), { depth: .32, bevelEnabled: true, bevelThickness: .14, bevelSize: .07, bevelSegments: 8, curveSegments: 40 });
+geo.center();
+
+const world = new THREE.Group(); scene.add(world);
+const orbit = new THREE.Group(); orbit.rotation.x = .42; world.add(orbit);
+
+const blue = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: 0x3E4B8E, metalness: .25, roughness: .2, clearcoat: 1, clearcoatRoughness: .08 }));
+const wheat = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: 0xF6E0B6, metalness: .4, roughness: .22, clearcoat: 1, clearcoatRoughness: .1 }));
+orbit.add(blue, wheat);
+
+const R = 2.3;
+const ring = new THREE.Mesh(new THREE.TorusGeometry(R, .01, 8, 240), new THREE.MeshBasicMaterial({ color: 0xA6BCC9, transparent: true, opacity: .55 }));
+ring.rotation.x = Math.PI / 2; orbit.add(ring);
+const ring2 = new THREE.Mesh(new THREE.TorusGeometry(R + .9, .006, 8, 240), new THREE.MeshBasicMaterial({ color: 0xF6E0B6, transparent: true, opacity: .25 }));
+ring2.rotation.x = Math.PI / 2; orbit.add(ring2);
+
+// small floating stars (instanced)
+const N = 46, dust = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: 0xA6BCC9, roughness: .35, metalness: .3 }), N);
+const seeds = [], d = new THREE.Object3D();
+for (let i = 0; i < N; i++) {
+  const r = 3.6 + Math.random() * 3.2, th = Math.random() * Math.PI * 2, ph = (Math.random() - .5) * 2.2;
+  seeds.push({ p: new THREE.Vector3(Math.cos(th) * r, ph * 1.6, Math.sin(th) * r * .6 - 1.5), s: .06 + Math.random() * .12, sp: .2 + Math.random() * .6, o: Math.random() * 6 });
+}
+world.add(dust);
+
+// interaction: drag to spin + pointer tilt
+let dragX = 0, vel = 0, down = false, lastX = 0, tx = 0, ty = 0;
+host.addEventListener('pointerdown', e => { down = true; lastX = e.clientX; host.setPointerCapture(e.pointerId); });
+host.addEventListener('pointerup', () => down = false);
+host.addEventListener('pointermove', e => {
+  const r = host.getBoundingClientRect();
+  tx = ((e.clientX - r.left) / r.width - .5); ty = ((e.clientY - r.top) / r.height - .5);
+  if (down) { vel = (e.clientX - lastX) * .006; lastX = e.clientX; }
+});
+
+function size() {
+  const w = host.clientWidth, h = host.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.position.z = w < 600 ? 16 : 13; camera.updateProjectionMatrix();
+}
+new ResizeObserver(size).observe(host); size();
+
+let visible = false;
+new IntersectionObserver(([en]) => visible = en.isIntersecting, { rootMargin: '100px' }).observe(host);
+
+const clock = new THREE.Clock(); let t = 0;
+function frame() {
+  requestAnimationFrame(frame);
+  if (!visible) return;
+  const dt = Math.min(clock.getDelta(), .05);
+  t += dt * (reduce ? .15 : .55);
+  dragX += vel; vel *= .94;
+
+  // the two stars trade places around the ring; the one in front grows
+  const a = t;
+  blue.position.set(Math.cos(a) * R, Math.sin(a * 2) * .15, Math.sin(a) * R);
+  wheat.position.set(Math.cos(a + Math.PI) * R, -Math.sin(a * 2) * .15, Math.sin(a + Math.PI) * R);
+  blue.scale.setScalar(.85 + .25 * (Math.sin(a) + 1) / 2);
+  wheat.scale.setScalar(.85 + .25 * (Math.sin(a + Math.PI) + 1) / 2);
+  blue.rotation.set(Math.sin(t * .7) * .3, t * 1.2, 0);
+  wheat.rotation.set(-Math.sin(t * .7) * .3, -t * 1.2, 0);
+
+  seeds.forEach((s, i) => {
+    d.position.copy(s.p); d.position.y += Math.sin(t * s.sp + s.o) * .25;
+    d.rotation.set(t * s.sp, t * s.sp * .7, 0); d.scale.setScalar(s.s);
+    d.updateMatrix(); dust.setMatrixAt(i, d.matrix);
+  });
+  dust.instanceMatrix.needsUpdate = true;
+
+  world.rotation.y += ((tx * .5 + dragX) - world.rotation.y) * .06;
+  world.rotation.x += ((ty * .3) - world.rotation.x) * .06;
+  renderer.render(scene, camera);
+}
+frame();
+</script>
+</body>
+</html>
