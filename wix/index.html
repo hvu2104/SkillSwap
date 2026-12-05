@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKILL SWAP — Trao điều mình giỏi, Học điều mình thích</title>
+<meta name="description" content="SKILL SWAP — nền tảng trao đổi kỹ năng ngang hàng, miễn phí cho sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN.">
+<link rel="icon" href="https://static.wixstatic.com/media/11ea02_55e2d3ebb154448faab346480a17bcfa~mv2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF; --seashell:#FFF4EB; --cream:#FFFAF4; --wheat:#F6E0B6; --wheat-l:#FCF0D8;
+  --powder:#A6BCC9; --powder-l:#EAF1F5; --blue:#3E4B8E; --navy:#1E2F5C; --violet:#3D1534; --orange:#F29A2E;
+  --ink:#1E2A4F; --muted:#5d6584; --line:rgba(30,42,79,.13); --line-l:rgba(255,255,255,.22);
+  --serif:"Fraunces",Georgia,serif; --sans:"Be Vietnam Pro",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1); --r:4px; --pad:clamp(20px,4vw,72px); --navh:118px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:var(--navh)}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:100%;max-width:1520px;margin-inline:auto;padding-inline:var(--pad)}
+section{position:relative}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.01em;color:var(--navy)}
+h2{font-size:clamp(2.1rem,4.4vw,3.8rem)}
+h2 em,h1 em{font-style:italic;font-weight:500;color:var(--orange)}
+h3{font-size:clamp(1.3rem,1.8vw,1.6rem)}
+.eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.eyebrow b{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1rem;letter-spacing:0;color:var(--orange);text-transform:none}
+.eyebrow::after{content:"";width:36px;height:2px;background:var(--orange)}
+.lead{font-size:clamp(1rem,1.25vw,1.13rem);color:var(--muted);max-width:62ch}
+.sec{padding:clamp(80px,9vw,130px) 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:1rem 5vw;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.sec-head .eyebrow{grid-column:1/-1}
+.sub-head{display:flex;align-items:baseline;gap:1rem;margin:clamp(48px,6vw,80px) 0 1.6rem;padding-bottom:.8rem;border-bottom:2px solid var(--navy)}
+.sub-head span{font-family:var(--serif);font-style:italic;color:var(--orange);font-size:1.3rem}
+.sub-head h3{font-size:clamp(1.5rem,2.4vw,2.1rem)}
+.photo{overflow:hidden;position:relative;background:var(--powder-l);border-radius:var(--r)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.note{font-size:.8rem;color:var(--muted);margin-top:1rem}
+.bg-powder{background:var(--powder-l)}
+.bg-wheat{background:var(--wheat-l)}
+.bg-white{background:var(--white)}
+.bg-blue{background:var(--blue);color:#fff}
+.bg-blue h2,.bg-blue h3{color:#fff}
+.bg-blue .eyebrow{color:var(--wheat)}
+.bg-blue .lead{color:rgba(255,255,255,.8)}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.6rem;border-radius:var(--r);font-weight:700;font-size:.95rem;overflow:hidden;isolation:isolate;transition:color .5s var(--ease),transform .4s var(--ease)}
+.btn::after{content:"";position:absolute;inset:0;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease);z-index:-1}
+.btn:hover::after{transform:scaleX(1);transform-origin:left}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-primary::after{background:var(--navy)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue::after{background:var(--navy)}
+.btn-ghost{border:1.5px solid var(--navy);color:var(--navy)}
+.btn-ghost::after{background:var(--navy)}
+.btn-ghost:hover{color:#fff}
+.btn .arr{transition:transform .5s var(--ease)}
+.btn:hover .arr{transform:translateX(5px)}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:var(--cream);display:grid;place-items:center;text-align:center}
+#loader img{width:120px;margin:0 auto 1rem}
+#loader .ld-txt{font-family:var(--serif);font-size:clamp(1.1rem,2.2vw,1.6rem);color:var(--navy);overflow:hidden}
+#loader .ld-txt span{display:inline-block}
+#loader .ld-bar{width:180px;height:2px;background:var(--line);margin:1.2rem auto 0;overflow:hidden}
+#loader .ld-bar i{display:block;height:100%;width:0;background:var(--orange)}
+
+/* header: top bar + logo row + menu row (always visible) */
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--orange);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+header.site{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:transform .6s var(--ease)}
+header.site.compact{transform:translateY(-34px)}
+.topbar{height:34px;background:var(--navy);color:#fff;font-size:.8rem}
+.topbar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;white-space:nowrap;overflow:hidden}
+.topbar .wrap>div{display:flex;gap:1.6rem}
+.topbar a:hover{color:var(--wheat)}
+.topbar .slog{font-family:var(--serif);font-style:italic;color:var(--wheat)}
+.mainbar .wrap{height:84px;display:flex;align-items:center;gap:2rem}
+.brand{display:flex;align-items:center;gap:.9rem;flex-shrink:0}
+.brand img{height:58px;width:auto;transition:transform .8s var(--ease)}
+.brand:hover img{transform:rotate(-8deg) scale(1.05)}
+.brand strong{display:block;font-family:var(--sans);font-weight:800;font-size:1.55rem;line-height:1;color:var(--navy);letter-spacing:-.01em}
+.brand strong i{font-style:normal;color:var(--orange)}
+.brand small{display:block;font-family:var(--serif);font-style:italic;font-size:.92rem;color:var(--blue);margin-top:.2rem}
+nav.menu{display:flex;gap:.2rem;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav.menu::-webkit-scrollbar{display:none}
+nav.menu a{position:relative;padding:.55rem .75rem;font-size:.9rem;font-weight:600;color:var(--navy);white-space:nowrap;border-radius:var(--r);transition:background .3s,color .3s}
+nav.menu a:hover{background:var(--powder-l)}
+nav.menu a.active{background:var(--blue);color:#fff}
+.mainbar .btn{padding:.8rem 1.2rem;flex-shrink:0}
+
+/* hero */
+.hero{padding:calc(var(--navh) + 40px) 0 60px;background:radial-gradient(60% 70% at 90% 10%,rgba(166,188,201,.45),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(246,224,182,.8),transparent 70%),var(--cream);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,4vw,70px);align-items:center;min-height:calc(100svh - var(--navh) - 100px)}
+.hero-logo{display:flex;align-items:center;gap:clamp(16px,2vw,32px)}
+.hero-logo img{height:clamp(150px,17vw,250px);width:auto;filter:drop-shadow(0 20px 30px rgba(30,47,92,.15))}
+.hero-logo .badge{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);border-left:3px solid var(--orange);padding-left:1rem;line-height:1.5}
+.hero h1{font-size:clamp(2.6rem,5.2vw,5.6rem);margin:1.6rem 0 1.4rem}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block}
+.hero h1 .dash{color:var(--powder)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.hero-meta{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.6rem;border-top:1px solid var(--line)}
+.hero-meta div{font-size:.84rem;color:var(--muted);padding:1rem 1rem 0 0}
+.hero-meta div+div{padding-left:1rem;border-left:1px solid var(--line)}
+.hero-meta strong{display:block;font-family:var(--serif);font-size:2rem;color:var(--blue);line-height:1.1}
+.collage{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1.2fr 1fr;gap:12px;height:min(72vh,680px)}
+.collage .photo img{transform:scale(1.15)}
+.collage .p1{grid-row:span 2}
+.collage .tag{position:absolute;left:12px;bottom:12px;background:#fff;padding:.65rem .95rem;font-size:.82rem;font-weight:700;line-height:1.35;border-radius:var(--r);color:var(--navy)}
+.collage .tag small{display:block;font-weight:500;color:var(--muted)}
+
+/* marquee */
+.marquee{background:var(--orange);color:#fff;padding:1rem 0;overflow:hidden}
+.marquee .track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marquee span{display:flex;align-items:center;gap:1.8rem;padding-right:1.8rem;font-family:var(--serif);font-size:clamp(1.2rem,2.2vw,1.8rem);white-space:nowrap}
+.marquee span::after{content:"✦";font-size:.7em;color:var(--navy)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* info grid (mục 1-5) */
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--navy)}
+.info>div{padding:1.6rem 1.6rem 1.8rem 0;border-bottom:1px solid var(--line)}
+.info>div:not(:nth-child(3n+1)){padding-left:1.6rem;border-left:1px solid var(--line)}
+.info small{display:block;font-family:var(--serif);font-style:italic;color:var(--orange);font-size:1rem;margin-bottom:.3rem}
+.info h3{font-size:1.25rem;margin-bottom:.5rem}
+.info p,.info li{color:var(--muted);font-size:.95rem}
+.info ul{padding-left:1.1rem;display:grid;gap:.25rem}
+.info .big{font-family:var(--serif);font-size:2.4rem;color:var(--blue);line-height:1.1}
+
+/* survey charts */
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px)}
+.chart{background:#fff;padding:clamp(1.4rem,2.5vw,2.2rem);border-radius:var(--r);border:1px solid var(--line)}
+.chart h4{font-family:var(--serif);font-size:1.2rem;color:var(--navy);margin-bottom:.3rem}
+.chart .q{font-size:.85rem;color:var(--muted);margin-bottom:1.2rem}
+.row{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;margin-bottom:.95rem;font-size:.92rem}
+.row b{font-family:var(--serif);color:var(--blue);font-size:1.1rem}
+.row .bar{grid-column:1/-1;height:8px;background:var(--powder-l);border-radius:8px;overflow:hidden}
+.row .bar i{display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,var(--blue),#6d7bc4);transform-origin:left}
+.chart.orange .row b{color:#d97c0f}
+.chart.orange .row .bar i{background:linear-gradient(90deg,var(--orange),#f7c07a)}
+.callout{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.callout div{background:var(--blue);color:#fff;padding:1.4rem;border-radius:var(--r)}
+.callout b{display:block;font-family:var(--serif);font-size:2.4rem;line-height:1;color:var(--wheat)}
+.callout span{font-size:.88rem;color:rgba(255,255,255,.85)}
+.quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,2.4vw,2.1rem);line-height:1.35;color:var(--navy);max-width:28ch;border-left:3px solid var(--orange);padding-left:1.4rem}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.story .photo{aspect-ratio:4/3}
+.story p+p{margin-top:1rem}
+.story p{color:var(--muted)}
+
+/* benefits */
+.ben-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ben{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.ben:hover{transform:translateY(-6px);box-shadow:0 24px 50px -30px rgba(30,47,92,.45)}
+.ben .photo{aspect-ratio:4/3;border-radius:0}
+.ben .photo img{transition:transform 1.2s var(--ease)}
+.ben:hover .photo img{transform:scale(1.06)}
+.ben .tx{padding:1.4rem 1.4rem 1.6rem;display:grid;gap:.5rem}
+.ben .k{font-family:var(--serif);font-style:italic;color:var(--orange)}
+.ben p{color:var(--muted);font-size:.94rem}
+
+/* compare */
+.compare{border-top:2px solid var(--navy);background:#fff}
+.crow{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.2fr}
+.crow>div{padding:1.2rem 1.3rem;border-bottom:1px solid var(--line);font-size:.95rem}
+.crow.head>div{font-weight:700;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.crow>div:first-child{font-family:var(--serif);font-size:1.1rem;font-weight:600;color:var(--navy)}
+.crow.head>div:first-child{font-family:var(--sans);font-size:.76rem;color:var(--muted)}
+.crow>div:last-child{background:var(--wheat-l);color:var(--navy);font-weight:600}
+.crow.head>div:last-child{background:var(--orange);color:#fff}
+.crow>div.x{color:var(--muted)}
+
+/* beneficiaries + outcomes */
+.two{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(24px,4vw,60px)}
+.who-card{display:grid;gap:12px}
+.who-card div{padding:1.4rem 1.5rem;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.who-card h4{font-family:var(--serif);font-size:1.25rem;color:var(--navy);margin-bottom:.3rem}
+.who-card p{color:var(--muted);font-size:.94rem}
+.outcomes{counter-reset:o;border-top:2px solid var(--navy)}
+.outcomes li{list-style:none;counter-increment:o;display:grid;grid-template-columns:54px 1fr;padding:1.05rem 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.outcomes li::before{content:"0" counter(o);font-family:var(--serif);font-style:italic;color:var(--orange);font-size:1.15rem}
+
+/* steps */
+.steps{overflow:hidden}
+.steps-pin{padding:clamp(80px,9vw,120px) 0 clamp(50px,6vw,80px)}
+.steps-track{display:flex;gap:14px;padding-inline:var(--pad);width:max-content}
+.step{width:clamp(290px,25vw,380px);flex-shrink:0;background:#fff;border-radius:var(--r);padding:2rem;display:flex;flex-direction:column;gap:.9rem;min-height:440px;border-top:4px solid var(--blue)}
+.step:nth-child(even){border-top-color:var(--orange)}
+.step .n{font-family:var(--serif);font-size:4.4rem;line-height:.9;color:var(--blue)}
+.step:nth-child(even) .n{color:var(--orange)}
+.step p,.step li{color:var(--muted);font-size:.94rem}
+.step ul{padding-left:1.1rem;display:grid;gap:.3rem}
+.step .tag{margin-top:auto;align-self:flex-start;font-size:.78rem;font-weight:700;padding:.4rem .7rem;border-radius:var(--r);background:var(--wheat);color:var(--navy)}
+.step.img{padding:0;width:clamp(300px,28vw,440px);border:0;overflow:hidden}
+.step.img .photo{height:100%;border-radius:0}
+.steps-progress{max-width:1520px;margin:2rem auto 0;padding-inline:var(--pad)}
+.steps-progress div{height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.steps-progress i{display:block;height:100%;background:var(--orange);transform-origin:left;transform:scaleX(0)}
+.warn{max-width:1520px;margin:1.4rem auto 0;padding-inline:var(--pad);font-size:.85rem;color:var(--muted)}
+
+/* skill point */
+.sp-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,5vw,80px);align-items:start}
+.wallet{background:linear-gradient(140deg,var(--blue),#5868b8);color:#fff;padding:2.2rem;border-radius:var(--r);position:relative;overflow:hidden}
+.wallet .lbl{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--wheat);font-weight:700}
+.wallet .pts{display:flex;align-items:baseline;gap:.6rem;margin:.5rem 0 .3rem}
+.wallet .pts b{font-family:var(--serif);font-size:clamp(4.2rem,7vw,6.4rem);line-height:1;display:inline-block}
+.wallet .held{font-size:.92rem;color:var(--wheat);min-height:1.5em}
+.wallet .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:1.5rem}
+.wallet .actions button{padding:.85rem 1rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:var(--r);font-size:.86rem;font-weight:600;text-align:left;transition:background .3s}
+.wallet .actions button:hover{background:rgba(255,255,255,.26)}
+.wallet .log{margin-top:1.1rem;font-size:.84rem;color:rgba(255,255,255,.82);min-height:3.2em}
+.wallet .log div{animation:logIn .5s var(--ease)}
+@keyframes logIn{from{opacity:0;transform:translateY(8px)}}
+.pop{position:absolute;font-family:var(--serif);font-size:1.6rem;color:var(--wheat);pointer-events:none;z-index:2}
+.rules{border-top:2px solid var(--navy);background:#fff}
+.rule{display:grid;grid-template-columns:76px 170px 1fr;gap:1rem;align-items:center;padding:1.1rem 1.2rem 1.1rem 0;border-bottom:1px solid var(--line);transition:background .4s}
+.rule:hover{background:var(--wheat-l)}
+.rule span{font-family:var(--serif);font-size:2rem;color:var(--blue);text-align:center;line-height:1}
+.rule span.neg{color:#c0392b}
+.rule h4{font-family:var(--serif);font-size:1.1rem;color:var(--navy)}
+.rule p{font-size:.93rem;color:var(--muted)}
+
+/* timeline (triển khai) */
+.phases{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,60px)}
+.phase h4{font-family:var(--serif);font-size:1.35rem;color:var(--navy);margin-bottom:1rem}
+.phase h4 small{display:block;font-family:var(--sans);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);font-weight:700}
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--powder)}
+.tl-item{position:relative;padding:0 0 1.3rem}
+.tl-item::before{content:"";position:absolute;left:-28px;top:6px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.tl-item.o::before{border-color:var(--orange)}
+.tl-item .m{font-weight:800;font-size:.82rem;letter-spacing:.1em;color:var(--blue);text-transform:uppercase}
+.tl-item.o .m{color:#d97c0f}
+.tl-item ul{padding-left:1.1rem;color:var(--ink);font-size:.95rem;display:grid;gap:.2rem;margin-top:.3rem}
+.tl-item .with{font-size:.82rem;color:var(--muted);margin-top:.3rem}
+
+/* communication */
+.comm-top{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.comm-top>div{background:#fff;border-radius:var(--r);padding:1.6rem;border:1px solid var(--line)}
+.comm-top h4{font-family:var(--serif);font-size:1.25rem;color:var(--navy);margin-bottom:.6rem}
+.comm-top ul{padding-left:1.1rem;color:var(--muted);font-size:.93rem;display:grid;gap:.3rem}
+.comm-top .msg{background:var(--orange);color:#fff;border:0}
+.comm-top .msg h4{color:#fff}
+.comm-top .msg p{font-family:var(--serif);font-size:1.5rem;line-height:1.25}
+.comm-top .msg small{display:block;margin-top:1rem;font-size:.9rem;color:#fff;opacity:.9}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.2rem}
+.tabs button{padding:.65rem 1.1rem;border-radius:var(--r);background:#fff;border:1px solid var(--line);font-weight:600;font-size:.9rem;transition:all .3s}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.post{background:#fff;border-radius:var(--r);padding:1.4rem;border:1px solid var(--line);display:flex;flex-direction:column;gap:.5rem;animation:logIn .6s var(--ease) both}
+.post .d{font-size:.8rem;font-weight:700;color:var(--orange);letter-spacing:.06em}
+.post h5{font-family:var(--serif);font-size:1.12rem;color:var(--navy);font-weight:600;line-height:1.3}
+.post p{font-size:.9rem;color:var(--muted)}
+.post .by{margin-top:auto;font-size:.8rem;color:var(--blue);font-weight:600;padding-top:.6rem;border-top:1px solid var(--line)}
+table.t{width:100%;border-collapse:collapse;background:#fff;font-size:.93rem}
+table.t th{text-align:left;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--navy);padding:.9rem 1rem;font-weight:700}
+table.t td{padding:.9rem 1rem;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+table.t td:first-child{color:var(--navy);font-weight:600}
+table.t td.num{font-family:var(--serif);color:var(--blue);font-weight:600;font-size:1.05rem;white-space:nowrap}
+table.t tr:hover td{background:var(--wheat-l)}
+.tbl{overflow-x:auto;border-radius:var(--r);border:1px solid var(--line)}
+.rules-list{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.rules-list div{padding:1.2rem;border-top:3px solid var(--orange);background:#fff;border-radius:0 0 var(--r) var(--r)}
+.rules-list h5{font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin-bottom:.3rem}
+.rules-list p{font-size:.86rem;color:var(--muted)}
+
+/* budget */
+.budget{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(24px,4vw,60px);align-items:start}
+.total{background:var(--navy);color:#fff;padding:2rem;border-radius:var(--r);position:sticky;top:calc(var(--navh) + 20px)}
+.total small{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wheat);font-weight:700}
+.total b{display:block;font-family:var(--serif);font-size:clamp(3rem,5vw,4.4rem);line-height:1.05;margin:.4rem 0 1rem;color:#fff}
+.total ul{list-style:none;display:grid;gap:.6rem;font-size:.92rem}
+.total li{display:flex;justify-content:space-between;gap:1rem;padding-bottom:.6rem;border-bottom:1px solid var(--line-l)}
+.total li span:last-child{font-family:var(--serif);color:var(--wheat)}
+.total .bars{display:flex;height:10px;border-radius:10px;overflow:hidden;margin:1.2rem 0}
+.total .bars i{display:block;height:100%}
+
+/* media */
+.media-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(120px,12vw,200px);gap:12px}
+.m{overflow:hidden;position:relative;background:var(--powder-l);border-radius:var(--r)}
+.m img,.m video{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.m:hover img{transform:scale(1.05)}
+.m figcaption{position:absolute;left:10px;bottom:10px;padding:.45rem .8rem;background:#fff;border-radius:var(--r);font-size:.8rem;font-weight:700;color:var(--navy)}
+.m.v{grid-column:span 7;grid-row:span 3}
+.m.a{grid-column:span 5;grid-row:span 2}
+.m.b{grid-column:span 5;grid-row:span 1;background:var(--orange);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:1.4rem 1.6rem}
+.m.b strong{font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2.2rem);line-height:1.05}
+.m.c,.m.d,.m.e{grid-column:span 4;grid-row:span 2}
+.play{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:.7rem;padding:.8rem 1.1rem;background:#fff;border-radius:var(--r);font-weight:700;font-size:.86rem;color:var(--navy);z-index:2}
+.play svg{width:12px;height:12px;fill:var(--orange)}
+
+/* interviews */
+.iv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.iv{background:#fff;border-radius:var(--r);padding:clamp(1.4rem,2.4vw,2.2rem);display:grid;grid-template-columns:auto 1fr;gap:1.2rem;border:1px solid var(--line)}
+.iv .ph{width:84px;height:84px;border-radius:50%;overflow:hidden;background:var(--powder-l)}
+.iv .ph img{width:100%;height:100%;object-fit:cover}
+.iv .meta b{display:block;font-family:var(--serif);font-size:1.2rem;color:var(--navy)}
+.iv .meta small{color:var(--muted);font-size:.85rem}
+.iv .stars{color:var(--orange);letter-spacing:.12em;font-size:.95rem;margin-top:.2rem}
+.iv dl{grid-column:1/-1;display:grid;gap:.7rem}
+.iv dt{font-weight:700;font-size:.88rem;color:var(--blue)}
+.iv dd{color:var(--ink);font-size:.97rem;line-height:1.6}
+.score{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,60px);align-items:center;margin-bottom:clamp(30px,4vw,50px);background:#fff;padding:clamp(1.4rem,3vw,2.4rem);border-radius:var(--r);border:1px solid var(--line)}
+.score .avg b{font-family:var(--serif);font-size:clamp(3.6rem,6vw,5rem);color:var(--navy);line-height:1}
+.score .avg span{display:block;color:var(--orange);letter-spacing:.15em}
+.score .avg small{color:var(--muted);font-size:.85rem}
+.score .crit .row b{font-size:1rem}
+.tst{overflow:hidden;margin-top:14px}
+.tst-track{display:flex;gap:14px;width:max-content;animation:mq 60s linear infinite}
+.tst:hover .tst-track{animation-play-state:paused}
+.tcard{width:380px;flex-shrink:0;background:var(--wheat-l);border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;gap:.8rem}
+.tcard .swap{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.tcard p{font-family:var(--serif);font-size:1.1rem;line-height:1.45;color:var(--navy)}
+.tcard .who{margin-top:auto;font-size:.88rem;font-weight:600}
+.tcard .who small{display:block;color:var(--muted);font-weight:400;font-size:.8rem}
+
+/* team */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mem{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.mem:hover{transform:translateY(-6px);box-shadow:0 24px 50px -30px rgba(30,47,92,.45)}
+.mem .av{aspect-ratio:16/10;display:grid;place-items:center;font-family:var(--serif);font-size:3.4rem;font-weight:600;color:#fff}
+.mem .tx{padding:1.1rem 1.2rem 1.3rem}
+.mem b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.mem small{color:var(--muted);font-size:.84rem}
+.mem .role{display:inline-block;margin-top:.5rem;font-size:.74rem;font-weight:700;padding:.25rem .55rem;border-radius:var(--r);background:var(--powder-l);color:var(--blue)}
+.mem.lead .role{background:var(--orange);color:#fff}
+.team-intro{background:var(--blue);color:#fff;border-radius:var(--r);padding:clamp(1.4rem,2.4vw,2rem);display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
+.team-intro p{font-family:var(--serif);font-size:1.35rem;line-height:1.35}
+.team-intro small{color:var(--wheat);font-size:.86rem}
+
+/* register */
+.reg-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.reg-side ol{list-style:none;counter-reset:r;margin-top:1.6rem;border-top:1px solid var(--line)}
+.reg-side li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;padding:.9rem 0;border-bottom:1px solid var(--line);font-weight:500}
+.reg-side li::before{content:"0" counter(r);font-family:var(--serif);font-style:italic;color:var(--orange)}
+.reg-photos{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:2rem}
+.reg-photos .photo{height:clamp(200px,20vw,300px)}
+.reg-photos .photo img{height:120%}
+form.card{background:#fff;padding:clamp(1.6rem,3vw,2.8rem);display:grid;gap:1.2rem;border-radius:var(--r);box-shadow:0 40px 80px -50px rgba(30,47,92,.45);border-top:5px solid var(--orange)}
+form.card h3{font-size:1.7rem}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.field{display:grid;gap:.4rem}
+.field label,.field .lb{font-size:.8rem;font-weight:700;color:var(--navy)}
+.field input,.field select{width:100%;padding:.85rem 1rem;border:1.5px solid var(--line);border-radius:var(--r);background:var(--cream);font:inherit;font-size:.98rem;color:var(--ink);transition:border-color .3s,box-shadow .3s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(62,75,142,.12);background:#fff}
+.field.err input,.field.err select{border-color:#c0392b}
+.field .msg{font-size:.78rem;color:#c0392b;display:none}
+.field.err .msg{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:.45rem .8rem;border:1.5px solid var(--line);border-radius:var(--r);font-size:.86rem;font-weight:500;cursor:pointer;transition:all .3s var(--ease);user-select:none;background:var(--cream)}
+.chips span:hover{border-color:var(--blue)}
+.chips input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--orange);outline-offset:2px}
+.chips.learn input:checked+span{background:var(--orange);border-color:var(--orange)}
+.field.err .chips span{border-color:rgba(192,57,43,.5)}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-size:.86rem;color:var(--muted)}
+.check input{margin-top:.25rem;accent-color:var(--blue);width:16px;height:16px}
+form .btn{justify-self:start}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px)}
+.faq-grid .photo{aspect-ratio:4/3;margin-top:2rem}
+#faqList{border-top:2px solid var(--navy)}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.4rem 0;text-align:left;font-family:var(--serif);font-size:clamp(1.12rem,1.6vw,1.35rem);font-weight:600;color:var(--navy)}
+.qa .pm{width:18px;height:18px;flex-shrink:0;position:relative;color:var(--orange)}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:0;top:50%;width:18px;height:2px;background:currentColor}
+.qa .pm::after{rotate:90deg;transition:rotate .5s var(--ease)}
+.qa.open .pm::after{rotate:0deg}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 0 1.4rem;color:var(--muted);max-width:66ch}
+
+/* contact */
+.contact{background:var(--blue);color:#fff}
+.contact h2{color:#fff}
+.contact h2 em{color:var(--wheat)}
+.contact .eyebrow{color:var(--wheat)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);margin-top:clamp(30px,4vw,50px)}
+.c-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.c-cards a,.c-cards div{background:rgba(255,255,255,.1);border:1px solid var(--line-l);border-radius:var(--r);padding:1.3rem 1.4rem;display:flex;flex-direction:column;gap:.3rem;transition:background .3s,transform .5s var(--ease)}
+.c-cards a:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+.c-cards small{color:var(--wheat);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.c-cards b{font-size:1.08rem;word-break:break-word}
+.c-cards span{font-size:.85rem;color:rgba(255,255,255,.75)}
+.map{border-radius:var(--r);overflow:hidden;min-height:340px}
+.map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+.footer-word{background:var(--navy);text-align:center;padding:3rem 0 1rem;overflow:hidden;white-space:nowrap}
+.footer-word span{display:inline-block;font-family:var(--sans);font-weight:800;font-size:clamp(3rem,15vw,16rem);line-height:.85;color:var(--wheat);letter-spacing:-.03em}
+.footer-word span i{font-style:normal;color:var(--orange)}
+footer{background:var(--navy);color:rgba(255,255,255,.72);font-size:.84rem;margin-top:-1px}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.4rem;padding-bottom:1.4rem;border-top:1px solid var(--line-l)}
+
+/* modal */
+#modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(30,47,92,.55);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .5s var(--ease);padding:1rem}
+#modal.show{opacity:1;pointer-events:auto}
+#modal .box{background:#fff;padding:2.4rem 2.2rem;max-width:460px;border-radius:var(--r);transform:translateY(30px);transition:transform .7s var(--ease);border-top:5px solid var(--orange)}
+#modal.show .box{transform:none}
+#modal .coin{font-family:var(--serif);font-size:3.4rem;color:var(--orange);line-height:1;margin-bottom:.4rem}
+#modal h3{font-size:1.8rem;margin-bottom:.6rem}
+#modal p{color:var(--muted);margin-bottom:1.6rem}
+.confetti{position:fixed;pointer-events:none;z-index:95;width:12px;height:12px;border-radius:2px}
+
+/* initial states only when animation libs present */
+html.anim [data-reveal]{opacity:0;transform:translateY(36px)}
+html.anim [data-reveal="clip"]{opacity:1;transform:none;clip-path:inset(100% 0 0 0)}
+html.anim .hero h1 .ln>span{transform:translateY(110%)}
+html.anim .hero [data-hero]{opacity:0;transform:translateY(24px)}
+html.anim .collage .photo{clip-path:inset(100% 0 0 0)}
+
+@media (max-width:1560px){
+  nav.menu a{padding:.5rem .5rem;font-size:.84rem}
+  .mainbar .wrap{gap:1.2rem}
+}
+@media (max-width:1280px){
+  .brand small{display:none}
+}
+@media (max-width:1100px){
+  :root{--navh:162px}
+  .mainbar .wrap{height:auto;flex-wrap:wrap;gap:.6rem 1rem;padding-top:.7rem;padding-bottom:.6rem}
+  nav.menu{order:3;width:100%;margin-left:0;border-top:1px solid var(--line);padding-top:.5rem}
+  .mainbar .btn{margin-left:auto}
+  .brand small{display:block}
+  .ben-grid,.team-grid{grid-template-columns:1fr 1fr}
+  .comm-top{grid-template-columns:1fr 1fr}
+  .comm-top .msg{grid-column:span 2}
+  .rules-list{grid-template-columns:1fr 1fr}
+  .callout{grid-template-columns:1fr 1fr}
+  .topbar .addr{display:none}
+}
+@media (max-width:900px){
+  .hero-grid,.sp-grid,.reg-grid,.faq-grid,.sec-head,.charts,.story,.two,.phases,.budget,.c-grid,.iv-grid{grid-template-columns:1fr}
+  .collage{height:520px}
+  .info{grid-template-columns:1fr 1fr}
+  .info>div:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+  .info>div:nth-child(even){padding-left:1.2rem;border-left:1px solid var(--line)}
+  .compare{overflow-x:auto}
+  .crow{min-width:720px}
+  .steps-track{flex-direction:column;width:auto}
+  .step{width:auto;min-height:0}
+  .step.img{height:260px;width:auto}
+  .steps-progress{display:none}
+  .media-grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .m.v{grid-column:span 2;grid-row:span 2}
+  .m.a,.m.c,.m.d,.m.e{grid-column:span 1;grid-row:span 1}
+  .m.b{grid-column:span 2}
+  .total{position:static}
+  .score{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  :root{--navh:158px}
+  .topbar .slog{display:none}
+  .brand img{height:46px}
+  .brand strong{font-size:1.3rem}
+  .brand small{display:none}
+  .mainbar .btn{padding:.6rem .9rem;font-size:.84rem}
+  .ben-grid,.fgrid,.team-grid,.info,.comm-top,.rules-list,.c-cards,.callout{grid-template-columns:1fr}
+  .comm-top .msg{grid-column:auto}
+  .info>div:nth-child(even){padding-left:0;border-left:0}
+  .rule{grid-template-columns:56px 1fr;padding-right:.8rem}
+  .rule p{grid-column:2}
+  .hero-logo{flex-direction:column;align-items:flex-start}
+  .collage{grid-template-columns:1fr 1fr;height:420px}
+  .wallet .actions{grid-template-columns:1fr}
+  .iv{grid-template-columns:1fr}
+  .tcard{width:290px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div>
+    <img src="https://static.wixstatic.com/media/11ea02_13372081dc2d40aba4591daf29793e30~mv2.png" alt="">
+    <div class="ld-txt"><span>Trao điều mình giỏi – Học điều mình thích</span></div>
+    <div class="ld-bar"><i></i></div>
+  </div>
+</div>
+
+<div id="progress"></div>
+
+<header class="site" id="site">
+  <div class="topbar">
+    <div class="wrap">
+      <div><a href="tel:0382949218">☎ 0382 949 218</a><a href="mailto:Trantlamminh@gmail.com">✉ Trantlamminh@gmail.com</a><span class="addr">Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội</span></div>
+      <span class="slog">Trao điều mình giỏi – Học điều mình thích</span>
+    </div>
+  </div>
+  <div class="mainbar">
+    <div class="wrap">
+      <a href="#top" class="brand" aria-label="SKILL SWAP – về đầu trang">
+        <img src="https://static.wixstatic.com/media/11ea02_55e2d3ebb154448faab346480a17bcfa~mv2.png" alt="Logo SKILL SWAP">
+        <span><strong>Skill <i>Swap</i></strong><small>Trao điều mình giỏi – Học điều mình thích</small></span>
+      </a>
+      <nav class="menu" id="menu" aria-label="Các mục chính">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#y-tuong">Ý tưởng</a>
+        <a href="#mo-hinh">Mô hình</a>
+        <a href="#trien-khai">Triển khai</a>
+        <a href="#truyen-thong">Truyền thông</a>
+        <a href="#kinh-phi">Kinh phí</a>
+        <a href="#danh-gia">Đánh giá</a>
+        <a href="#thanh-vien">Thành viên</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+      <a href="#dang-ky" class="btn btn-primary">Đăng ký <span class="arr">→</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-logo" data-hero>
+        <img src="https://static.wixstatic.com/media/11ea02_13372081dc2d40aba4591daf29793e30~mv2.png" alt="Logo SKILL SWAP">
+        <div class="badge">Dự án của Nhóm 80<br>Trường ĐH Ngoại ngữ – ĐHQGHN</div>
+      </div>
+      <h1>
+        <span class="ln"><span>Trao điều mình <em>giỏi</em></span></span>
+        <span class="ln"><span>Học điều mình <em>thích.</em></span></span>
+      </h1>
+      <p class="lead" data-hero>Ai trong chúng mình cũng có một điều làm tốt, và một điều đang muốn học thêm. SKILL SWAP giúp bạn tìm đúng người để đổi cho nhau: bạn chia sẻ điều mình giỏi, bạn ấy giúp bạn học điều mình thích. Nhẹ nhàng, gần gũi và hoàn toàn miễn phí.</p>
+      <div class="cta" data-hero>
+        <a href="#dang-ky" class="btn btn-primary magnetic">Đăng ký & nhận 2 Skill Points <span class="arr">→</span></a>
+        <a href="#mo-hinh" class="btn btn-ghost magnetic">Xem cách hoạt động</a>
+      </div>
+      <div class="hero-meta" data-hero>
+        <div><strong>0đ</strong>cho mỗi buổi trao đổi</div>
+        <div><strong>6 bước</strong>từ đăng ký đến tích điểm</div>
+        <div><strong>1 : 1</strong>hoặc nhóm nhỏ thân thiện</div>
+      </div>
+    </div>
+    <div class="collage">
+      <div class="photo p1"><img src="https://static.wixstatic.com/media/11ea02_b4948d2a8f98454499b78489bb30f25e~mv2.jpg" alt="Nhóm sinh viên cùng học và trao đổi bên laptop"><span class="tag">Thiết kế Canva ⇄ Giao tiếp tiếng Hàn<small>Một ví dụ ghép cặp trên SKILL SWAP</small></span></div>
+      <div class="photo p2"><img src="https://static.wixstatic.com/media/11ea02_5de00b81ebfe45e9897cf457be0edada~mv2.jpg" alt="Hai bạn sinh viên trò chuyện, chia sẻ kỹ năng"></div>
+      <div class="photo p3"><img src="https://static.wixstatic.com/media/11ea02_79cbefbdce604776a758c54ab6191f48~mv2.jpg" alt="Sinh viên tập trung học trên laptop"></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<!-- 1-5 GIỚI THIỆU DỰ ÁN -->
+<section class="sec bg-white" id="gioi-thieu">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><b>01</b>Giới thiệu dự án</span>
+      <h2 data-reveal>Một nơi để sinh viên <em>học cùng nhau</em></h2>
+      <p class="lead" data-reveal>SKILL SWAP là nền tảng trao đổi và chia sẻ kỹ năng dành riêng cho sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN, do Nhóm 80 lớp Công nghệ thông tin và truyền thông thực hiện.</p>
+    </div>
+    <div class="info">
+      <div data-reveal><small>1. Tên dự án</small><h3>“SKILL SWAP”</h3><p>Nền tảng trao đổi và chia sẻ những kỹ năng dành cho sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN.</p></div>
+      <div data-reveal><small>2. Địa điểm thực hiện</small><h3>Trực tiếp & trực tuyến</h3><ul><li>Trực tiếp: Trường Đại học Ngoại ngữ – ĐHQGHN</li><li>Trực tuyến: qua website / landing page của dự án</li></ul></div>
+      <div data-reveal><small>3. Đơn vị thực hiện</small><h3>Nhóm 80</h3><ul><li>Địa chỉ: Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội</li><li>Trưởng nhóm: Trần Thị Lâm Minh</li><li>SĐT: 0382 949 218 · Email: Trantlamminh@gmail.com</li></ul></div>
+      <div data-reveal><small>4. Yêu cầu hỗ trợ · Kinh phí</small><p class="big">730.000đ</p><p>Tổng kinh phí đề nghị ULIS hỗ trợ. Nhân lực: Nhóm 80 CNTT&TT 2026.</p></div>
+      <div data-reveal><small>4. Yêu cầu hỗ trợ · Thời gian</small><p class="big">25/9 → 06/12</p><p>Thời gian thực hiện năm 2026. Hỗ trợ pháp lý: Phòng Quản trị Nguồn lực, Trường ĐH Ngoại ngữ.</p></div>
+      <div data-reveal><small>4. Yêu cầu hỗ trợ · Truyền thông</small><h3>Lan toả cùng ULIS</h3><p>ULIS TV, nhóm Facebook ICT – ULIS, cùng các đơn vị truyền thông sinh viên như iVolunteer Vietnam, Ybox.vn…</p></div>
+      <div data-reveal><small>5. Đơn vị chủ quản</small><h3>Trường ĐH Ngoại ngữ – ĐHQGHN</h3><p>Đồng thời là đơn vị phối hợp của dự án.</p></div>
+      <div data-reveal><small>5. Đơn vị thực hiện</small><h3>Nhóm 80, lớp CNTT&TT 2026</h3><p>Bảy thành viên cùng lên ý tưởng, khảo sát, thiết kế và vận hành thử nghiệm.</p></div>
+      <div data-reveal><small>5. Hỗ trợ truyền thông</small><h3>Cộng đồng ULIS</h3><p>Các CLB, Đoàn Trường và Đoàn Khoa, Phòng Đào tạo và Người học, văn phòng các Khoa Ngôn ngữ và Văn hoá.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 Ý TƯỞNG DỰ ÁN -->
+<section class="sec bg-powder" id="y-tuong">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><b>02</b>Ý tưởng dự án</span>
+      <h2 data-reveal>Chúng mình không thiếu mong muốn học, chỉ thiếu <em>một người đồng hành</em></h2>
+      <p class="lead" data-reveal>Nhóm đã khảo sát trực tuyến sinh viên ULIS từ 18/10 đến 22/10/2026 và nhận về 46 phản hồi hợp lệ. Những con số dưới đây là điểm khởi đầu để SKILL SWAP ra đời.</p>
+    </div>
+
+    <div class="sub-head"><span>a.</span><h3>Tình trạng hiện tại</h3></div>
+    <div class="charts">
+      <div class="chart" data-reveal>
+        <h4>Bạn muốn học hoặc cải thiện kỹ năng nào?</h4>
+        <p class="q">Nhu cầu học tập các nhóm kỹ năng (Hình 1)</p>
+        <div class="row"><span>Kỹ năng phục vụ công việc, nghề nghiệp</span><b data-count="71.7">0</b><div class="bar"><i style="--w:71.7%"></i></div></div>
+        <div class="row"><span>Ngoại ngữ (giao tiếp, phát âm)</span><b data-count="67.4">0</b><div class="bar"><i style="--w:67.4%"></i></div></div>
+        <div class="row"><span>Nghiên cứu, học thuật</span><b data-count="65.2">0</b><div class="bar"><i style="--w:65.2%"></i></div></div>
+        <div class="row"><span>Thiết kế đa phương tiện</span><b data-count="56.5">0</b><div class="bar"><i style="--w:56.5%"></i></div></div>
+        <div class="row"><span>Tin học văn phòng</span><b data-count="50">0</b><div class="bar"><i style="--w:50%"></i></div></div>
+      </div>
+      <div class="chart orange" data-reveal>
+        <h4>Điều gì khiến bạn khó học kỹ năng mới?</h4>
+        <p class="q">Rào cản khi học và chia sẻ kỹ năng (Hình 2 & 4)</p>
+        <div class="row"><span>Thiếu người hướng dẫn / người học phù hợp</span><b data-count="63">0</b><div class="bar"><i style="--w:63%"></i></div></div>
+        <div class="row"><span>Lo ngại về trình độ của bản thân</span><b data-count="52.2">0</b><div class="bar"><i style="--w:52.2%"></i></div></div>
+        <div class="row"><span>Thiếu thời gian hoặc động lực</span><b data-count="43.5">0</b><div class="bar"><i style="--w:43.5%"></i></div></div>
+        <div class="row"><span>Thiếu người cùng thực hành</span><b data-count="37">0</b><div class="bar"><i style="--w:37%"></i></div></div>
+        <div class="row"><span>Ngại giao tiếp · Khó sắp xếp lịch học</span><b data-count="32.6">0</b><div class="bar"><i style="--w:32.6%"></i></div></div>
+      </div>
+    </div>
+    <div class="callout">
+      <div data-reveal><b>73,9%</b><span>tự tin có thể chia sẻ kỹ năng ngoại ngữ</span></div>
+      <div data-reveal><b>32,6%</b><span>sẵn sàng chia sẻ tin học văn phòng, xử lý dữ liệu</span></div>
+      <div data-reveal><b>28,3%</b><span>có thể chia sẻ thiết kế đa phương tiện</span></div>
+      <div data-reveal><b>46</b><span>phản hồi hợp lệ (N = 46), căn cứ cho giai đoạn thử nghiệm MVP</span></div>
+    </div>
+
+    <div class="sub-head"><span>b.</span><h3>Nguyên nhân & điều dự án chọn giải quyết</h3></div>
+    <div class="story">
+      <div>
+        <p data-reveal>Khi nhìn kỹ hơn, nhóm nhận ra hai nguyên nhân cốt lõi. Một là <b>thiếu kết nối</b>: 65,2% bạn khó tìm được người có đúng kỹ năng mình cần để trao đổi chéo. Hai là <b>thiếu môi trường thực hành</b>: 69,6% bạn mong được thực hành và nhận phản hồi trực tiếp, thay vì chỉ học lý thuyết.</p>
+        <p data-reveal>Các bạn cũng thích học tinh gọn, linh hoạt theo cặp hoặc nhóm nhỏ, và vui hơn khi đóng góp của mình được ghi nhận. Vì vậy SKILL SWAP tập trung vào một điều: giúp bạn có <b>người đồng hành phù hợp</b> và <b>môi trường thực hành thật</b>, qua mô hình trao đổi kỹ năng ngang hàng.</p>
+        <div class="callout" style="grid-template-columns:1fr 1fr;margin-top:1.6rem">
+          <div data-reveal style="background:var(--orange)"><b style="color:#fff">56,5%</b><span style="color:#fff">sẵn sàng thử nghiệm mô hình 2–3 tuần theo nhóm nhỏ</span></div>
+          <div data-reveal style="background:var(--navy)"><b>76,1%</b><span>chấm mức hấp dẫn 4–5 điểm (4 điểm: 47,8% · 5 điểm: 28,3%)</span></div>
+        </div>
+      </div>
+      <div class="photo" data-reveal="clip"><img class="parallax" src="https://static.wixstatic.com/media/11ea02_fa9182e7737444dbb2908ecd9fd6d4f3~mv2.jpg" alt="Sinh viên học nhóm trong thư viện"></div>
+    </div>
+
+    <div class="sub-head"><span>c.</span><h3>Ý tưởng bắt đầu từ một câu hỏi</h3></div>
+    <div class="story">
+      <div class="photo" data-reveal="clip"><img class="parallax" src="https://static.wixstatic.com/media/11ea02_8a30d35b57be4c73b139d74695718272~mv2.jpg" alt="Chồng sách nhiều màu"></div>
+      <div>
+        <p class="quote" data-reveal>“Nếu mỗi sinh viên đều có thể vừa là người dạy, vừa là người học thì sao?”</p>
+        <p data-reveal style="margin-top:1.6rem">Rất nhiều bạn đang giữ những kỹ năng có thể giúp ích cho người khác: thiết kế Canva, tin học văn phòng, chỉnh sửa video, ngoại ngữ hay thuyết trình. Chỉ là chưa có một nơi để những kỹ năng ấy gặp nhau.</p>
+        <p data-reveal>Với SKILL SWAP, một bạn giỏi Canva có thể hướng dẫn bạn khác và được học tiếng Hàn. Một bạn biết dựng video có thể giúp bạn mình, đổi lại được luyện thuyết trình. Mỗi người vừa trao đi, vừa nhận lại.</p>
+      </div>
+    </div>
+
+    <div class="sub-head" style="margin-bottom:1.2rem"><span>c.</span><h3>Điều SKILL SWAP làm khác đi</h3></div>
+    <div class="compare" data-reveal>
+      <div class="crow head"><div>Tiêu chí</div><div>Mạng xã hội</div><div>Câu lạc bộ</div><div>SKILL SWAP</div></div>
+      <div class="crow"><div>Kết nối đúng nhu cầu</div><div class="x">Phụ thuộc tương tác và thuật toán; bài đăng dễ trôi, khó biết ai phù hợp</div><div class="x">Theo chủ đề cố định của CLB, ít lựa chọn kỹ năng</div><div>Ghép cặp theo kỹ năng “biết” và “muốn học”</div></div>
+      <div class="crow"><div>Học đi đôi với thực hành</div><div class="x">Thường dừng ở hỏi đáp, chia sẻ tài liệu</div><div class="x">Có hoạt động nhưng theo kế hoạch chung, ít cá nhân hoá</div><div>Buổi trao đổi theo cặp/nhóm nhỏ, thực hành trực tiếp</div></div>
+      <div class="crow"><div>Trao đổi hai chiều</div><div class="x">Thường một chiều (một người hỏi, nhiều người trả lời)</div><div class="x">Người dạy và người học thường tách biệt</div><div>Mỗi người vừa là người dạy, vừa là người học</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LỢI ÍCH -->
+<section class="sec bg-wheat" id="loi-ich">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><b>✦</b>Lợi ích khi tham gia</span>
+      <h2 data-reveal>Bạn nhận được gì <em>khi đổi kỹ năng?</em></h2>
+      <p class="lead" data-reveal>Không chỉ là một kỹ năng mới, mà còn là sự tự tin, một người bạn cùng tiến bộ và cảm giác điều mình biết thật sự có ích cho ai đó.</p>
+    </div>
+    <div class="ben-grid">
+      <article class="ben" data-reveal><div class="photo"><img src="https://static.wixstatic.com/media/11ea02_5de00b81ebfe45e9897cf457be0edada~mv2.jpg" alt="Hai sinh viên trò chuyện"></div><div class="tx"><span class="k">01</span><h3>Gặp đúng người</h3><p>Được ghép cặp theo kỹ năng “đang có” và “muốn học”, không còn những bài đăng tìm người trôi mất.</p></div></article>
+      <article class="ben" data-reveal><div class="photo"><img src="https://static.wixstatic.com/media/11ea02_794f72025fbf44b6b9480de1ee233331~mv2.jpg" alt="Sinh viên thực hành cùng nhau"></div><div class="tx"><span class="k">02</span><h3>Học đi đôi với hành</h3><p>Mỗi buổi có mục tiêu rõ ràng, thực hành trực tiếp và nhận phản hồi ngay từ bạn đồng hành.</p></div></article>
+      <article class="ben" data-reveal><div class="photo"><img src="https://static.wixstatic.com/media/11ea02_4491d948aa694144bcfcfed6f821c9a3~mv2.jpg" alt="Sinh viên thuyết trình"></div><div class="tx"><span class="k">03</span><h3>Tự tin chia sẻ</h3><p>Ai cũng vừa dạy vừa học, nên áp lực “mình chưa đủ giỏi” nhẹ đi rất nhiều.</p></div></article>
+      <article class="ben" data-reveal><div class="photo"><img src="https://static.wixstatic.com/media/11ea02_26f7efc44ab94dbe85661184ba5127fc~mv2.jpg" alt="Bàn học nhóm"></div><div class="tx"><span class="k">04</span><h3>Miễn phí, tích điểm</h3><p>Không trả phí cho từng buổi. Chia sẻ để nhận Skill Point, rồi dùng điểm học điều mình thích.</p></div></article>
+    </div>
+
+    <div class="sub-head"><span>e. f.</span><h3>Ai được hưởng lợi & kết quả mong đợi</h3></div>
+    <div class="two">
+      <div class="who-card">
+        <div data-reveal><h4>Sinh viên</h4><p>Đối tượng hưởng lợi trực tiếp: chia sẻ kỹ năng mình thành thạo và học thêm kỹ năng mới từ bạn bè mà không tốn nhiều chi phí.</p></div>
+        <div data-reveal><h4>Nhà trường & cán bộ tư vấn</h4><p>Có thêm một công cụ hỗ trợ các hoạt động học tập, giao lưu và phát triển kỹ năng cho sinh viên.</p></div>
+      </div>
+      <ol class="outcomes">
+        <li data-reveal>Hình thành mô hình học tập tương hỗ: sinh viên tiếp cận miễn phí tri thức mới, được thực hành liên tục và ôn lại kiến thức mình đang có.</li>
+        <li data-reveal>Đáp ứng nhu cầu học hỏi lẫn nhau giữa những bạn có thế mạnh khác nhau, giữa người muốn trao đi và người muốn học thêm.</li>
+        <li data-reveal>Nuôi dưỡng tinh thần tự học, chủ động, hợp tác và kết nối trong cộng đồng sinh viên.</li>
+        <li data-reveal>Đề xuất cơ chế đánh giá, xác minh thành viên để người chia sẻ đáng tin cậy, người học an tâm và buổi học có chất lượng.</li>
+        <li data-reveal>Hiểu rõ nhu cầu, mối quan tâm và các yếu tố ảnh hưởng đến quyết định tham gia của sinh viên qua khảo sát thực tế.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 6d MÔ HÌNH HOẠT ĐỘNG -->
+<section class="steps bg-powder" id="mo-hinh">
+  <div class="steps-pin" id="stepsPin">
+    <div class="wrap sec-head">
+      <span class="eyebrow"><b>03</b>Mô hình hoạt động</span>
+      <h2 data-reveal>6 bước nhỏ để <em>đổi một kỹ năng</em></h2>
+      <p class="lead" data-reveal>Đăng ký → Chọn kỹ năng → Ghép nối → Trao đổi → Đánh giá → Tích điểm. Mọi thứ đều đơn giản để bạn có thể bắt đầu ngay.</p>
+    </div>
+    <div class="steps-track" id="stepsTrack">
+      <article class="step"><span class="n">01</span><h3>Đăng ký</h3><p>Tạo tài khoản và xác thực email sinh viên, kèm một vài thông tin để được xét duyệt:</p><ul><li>Họ tên, ngày sinh</li><li>Mã số sinh viên</li><li>Ngành & khoa đang học</li></ul><span class="tag">Tặng 2 Skill Points</span></article>
+      <article class="step"><span class="n">02</span><h3>Chọn kỹ năng</h3><p>Khai báo kỹ năng bạn có thể chia sẻ, kèm minh chứng như chứng chỉ, sản phẩm, portfolio hoặc mô tả kinh nghiệm. Sau đó chọn kỹ năng bạn muốn học.</p><span class="tag">Có minh chứng</span></article>
+      <article class="step img"><div class="photo"><img src="https://static.wixstatic.com/media/11ea02_d426979b83364525a3c5e57b1c48a533~mv2.jpg" alt="Buổi học trực tuyến"></div></article>
+      <article class="step"><span class="n">03</span><h3>Ghép nối</h3><p>Hệ thống gợi ý người có kỹ năng phù hợp. Chưa có ai cần kỹ năng của bạn? Nó sẽ nằm trong <b>ngân hàng kỹ năng</b> và được gợi ý ngay khi có người tìm.</p><span class="tag">Gợi ý tự động</span></article>
+      <article class="step"><span class="n">04</span><h3>Trao đổi</h3><p>Hai bạn có <b>48 giờ</b> để thống nhất thời gian, hình thức và mục tiêu buổi học. Nếu chưa thống nhất được, nền tảng sẽ hỗ trợ tìm người ghép nối mới.</p><span class="tag">Online / Offline</span></article>
+      <article class="step img"><div class="photo"><img src="https://static.wixstatic.com/media/11ea02_23489087b5d84a16a30260273d17ba90~mv2.jpg" alt="Workshop chia sẻ kỹ năng"></div></article>
+      <article class="step"><span class="n">05</span><h3>Đánh giá</h3><p>Hai bên đánh giá chéo kèm minh chứng buổi học. Người học góp ý về nội dung, sự nhiệt tình; người chia sẻ nhận xét về sự nghiêm túc, cầu tiến.</p><span class="tag">Đánh giá chéo</span></article>
+      <article class="step"><span class="n">06</span><h3>Tích điểm</h3><p>Mỗi buổi chia sẻ được xác nhận mang lại <b>+1 Skill Point</b>. Dùng điểm để đăng ký học kỹ năng bạn thích.</p><span class="tag">+1 Skill Point</span></article>
+    </div>
+    <div class="steps-progress"><div><i id="stepsBar"></i></div></div>
+    <p class="warn">Lưu ý nhỏ: SKILL SWAP dành cho những kỹ năng phù hợp học ngang hàng như Canva, Excel cơ bản, thiết kế slide, chỉnh sửa video, giao tiếp ngoại ngữ, thuyết trình và kỹ năng học tập. Nền tảng không cung cấp tư vấn chuyên môn có rủi ro cao như y tế, pháp lý hay tài chính.</p>
+  </div>
+</section>
+
+<!-- SKILL POINT -->
+<section class="sec bg-white" id="skill-point">
+  <div class="wrap sp-grid">
+    <div>
+      <span class="eyebrow"><b>03</b>Cơ chế Skill Point</span>
+      <h2 data-reveal style="margin:1.2rem 0">Không cần tiền,<br>chỉ cần <em>một kỹ năng.</em></h2>
+      <p class="lead" data-reveal style="margin-bottom:2rem">Bạn thử bấm xem nhé: điểm được tạm giữ khi ghép nối, và chỉ chuyển cho người chia sẻ khi buổi học đã hoàn thành.</p>
+      <div class="wallet" data-reveal id="wallet">
+        <div class="lbl">Ví Skill Point của bạn</div>
+        <div class="pts"><b id="pts">2</b><span>điểm</span></div>
+        <div class="held" id="held">Điểm khởi đầu khi đăng ký tài khoản</div>
+        <div class="actions">
+          <button data-act="share">+ Chia sẻ 1 buổi</button>
+          <button data-act="book">Đăng ký học (tạm giữ 1)</button>
+          <button data-act="done">Hoàn thành buổi học</button>
+          <button data-act="reset">Đặt lại</button>
+        </div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+    <div class="rules">
+      <div class="rule" data-reveal><span>+2</span><h4>Điểm khởi đầu</h4><p>Mỗi bạn được tặng sẵn 2 Skill Points khi đăng ký tài khoản.</p></div>
+      <div class="rule" data-reveal><span>+1</span><h4>Cách tính điểm</h4><p>Hoàn thành một buổi chia sẻ được xác nhận, bạn nhận 1 Skill Point.</p></div>
+      <div class="rule" data-reveal><span>→</span><h4>Sử dụng điểm</h4><p>Dùng điểm tích luỹ để đăng ký một buổi học kỹ năng khác.</p></div>
+      <div class="rule" data-reveal><span>‖</span><h4>Cơ chế tạm giữ</h4><p>Sau khi ghép nối, điểm được giữ lại cho đến khi hai bên hoàn thành buổi trao đổi mới cộng cho người chia sẻ.</p></div>
+      <div class="rule" data-reveal><span class="neg">−1</span><h4>Vắng mặt</h4><p>Đăng ký mà không tham gia sẽ bị trừ 1 điểm, trừ trường hợp khẩn cấp hoặc sức khoẻ có minh chứng.</p></div>
+      <div class="rule" data-reveal><span>∞</span><h4>Không hết hạn</h4><p>Điểm luôn được bảo lưu, bạn dùng bất cứ khi nào tìm được kỹ năng phù hợp.</p></div>
+      <div class="rule" data-reveal><span>✦</span><h4>Workshop bổ sung</h4><p>Nhiều bạn cùng cần một kỹ năng mà chưa ai chia sẻ? Nhóm sẽ mời sinh viên giỏi từ các trường thành viên ĐHQGHN tổ chức workshop, toạ đàm.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 KẾ HOẠCH TRIỂN KHAI -->
+<section class="sec bg-wheat" id="trien-khai">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><b>04</b>Kế hoạch triển khai</span>
+      <h2 data-reveal>Từng bước, <em>từ ý tưởng đến website</em></h2>
+      <p class="lead" data-reveal>Dự án đi qua hai giai đoạn: hoàn thiện sản phẩm thử nghiệm (MVP) cùng nghiệm thu học phần, rồi truyền thông mở rộng và đưa website vào hoạt động chính thức.</p>
+    </div>
+    <div class="phases">
+      <div class="phase" data-reveal>
+        <h4><small>Giai đoạn 1</small>Hoàn thiện MVP & nghiệm thu học phần</h4>
+        <div class="tl">
+          <div class="tl-item"><span class="m">Tháng 9/2026</span><ul><li>Xác định mục đích xây dựng website</li><li>Xác định đối tượng truy cập</li><li>Lập đề xuất dự án</li></ul></div>
+          <div class="tl-item"><span class="m">Tháng 10/2026</span><ul><li>Trình chủ trương phê duyệt đề xuất</li><li>Lập và kiểm tra bản kế hoạch chi tiết</li><li>Chuẩn bị tư liệu cho các bài đăng</li></ul><p class="with">Phối hợp: TT CNTT-TT&HL, Phòng QTNL, Phòng ĐT&NH</p></div>
+          <div class="tl-item"><span class="m">Tháng 11/2026</span><ul><li>Thiết kế trang web</li><li>Thẩm định và kiểm soát nội dung đăng tải</li><li>Thử nghiệm, đăng tải nội dung lần đầu</li><li>Báo cáo kết quả thử nghiệm, nghiệm thu</li><li>Kiểm thử MVP và điều chỉnh sau phản hồi</li></ul><p class="with">Phối hợp: Ban Giám hiệu, Phòng QTNL, Phòng ĐT&NH, Văn phòng Đảng&ĐT, sinh viên toàn trường</p></div>
+        </div>
+      </div>
+      <div class="phase" data-reveal>
+        <h4><small>Giai đoạn 2</small>Truyền thông mở rộng & thử nghiệm thực tế</h4>
+        <div class="tl">
+          <div class="tl-item o"><span class="m">Tháng 11/2026</span><ul><li>Xây dựng kế hoạch truyền thông về trang web</li><li>Thẩm định nội dung và đăng tải lên mạng xã hội</li></ul></div>
+          <div class="tl-item o"><span class="m">Tháng 12/2026</span><ul><li>Đưa trang web chính thức đi vào hoạt động</li></ul></div>
+        </div>
+        <div class="photo" data-reveal="clip" style="aspect-ratio:4/3;margin-top:1rem"><img class="parallax" src="https://static.wixstatic.com/media/11ea02_cea1f8de4ce54bd2a668c58432865914~mv2.jpg" alt="Sinh viên ghi chép kế hoạch"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 KẾ HOẠCH TRUYỀN THÔNG -->
+<section class="sec bg-powder" id="truyen-thong">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><b>05</b>Kế hoạch truyền thông</span>
+      <h2 data-reveal>Kể câu chuyện SKILL SWAP <em>đến từng bạn</em></h2>
+      <p class="lead" data-reveal>Chiến dịch diễn ra từ 10/11 đến 06/12/2026, qua ba chặng: Giới thiệu dự án, Tuyển thành viên và Trải nghiệm.</p>
+    </div>
+    <div class="comm-top">
+      <div data-reveal><h4>a. Mục tiêu</h4><ul><li>Giúp sinh viên hiểu lợi ích của trao đổi kỹ năng và nhận ra điều mình có thể chia sẻ</li><li>Tiếp cận sinh viên Trường ĐH Ngoại ngữ – ĐHQGHN</li><li>Hướng tới ít nhất 30 thành viên hoàn tất xác minh và 10 buổi trao đổi thành công</li><li>Khuyến khích chia sẻ trải nghiệm, đánh giá chất lượng buổi học</li><li>Thu thập phản hồi để hoàn thiện dự án</li></ul></div>
+      <div data-reveal><h4>b. Đối tượng</h4><ul><li><b>Chính:</b> sinh viên ULIS muốn học thêm kỹ năng, có kỹ năng muốn chia sẻ, hoặc muốn vừa học vừa đóng góp</li><li><b>Hỗ trợ:</b> CLB, đội nhóm học thuật, tổ chức sinh viên ĐHQGHN; ban cán sự lớp; những bạn đã tham gia thử nghiệm</li></ul></div>
+      <div class="msg" data-reveal><h4>c. Thông điệp</h4><p>Mỗi người đều có một kỹ năng đáng chia sẻ.</p><small>Bằng cách trao đổi kiến thức và kinh nghiệm, sinh viên học hỏi lẫn nhau, phát triển bản thân và mở rộng kết nối, hoàn toàn miễn phí.</small></div>
+    </div>
+
+    <div class="sub-head"><span>d.</span><h3>Kênh truyền thông</h3></div>
+    <div class="tbl" data-reveal>
+      <table class="t">
+        <thead><tr><th>Kênh</th><th>Hình thức triển khai</th><th>Mục đích</th></tr></thead>
+        <tbody>
+          <tr><td>Facebook (Fanpage SKILL SWAP, nhóm sinh viên ĐHNN, Fanpage các CLB)</td><td>Bài giới thiệu, bài tương tác, infographic, câu chuyện người tham gia</td><td>Tiếp cận sinh viên và cung cấp thông tin chi tiết</td></tr>
+          <tr><td>Kênh liên lạc của thành viên</td><td>Chia sẻ bài viết, giới thiệu dự án cho bạn bè, mời người có kỹ năng phù hợp</td><td>Khuyến khích đăng ký qua mạng lưới cá nhân</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-head"><span>e.</span><h3>Lịch đăng bài</h3></div>
+    <div class="tabs" id="tabs" data-reveal>
+      <button class="on" data-ph="all">Tất cả (11)</button>
+      <button data-ph="Giới thiệu dự án">Giới thiệu dự án</button>
+      <button data-ph="Tuyển thành viên">Tuyển thành viên</button>
+      <button data-ph="Trải nghiệm">Trải nghiệm</button>
+    </div>
+    <div class="posts" id="posts"></div>
+
+    <div class="sub-head"><span>f.</span><h3>Nguyên tắc nội dung</h3></div>
+    <div class="rules-list">
+      <div data-reveal><h5>Có sự đồng ý</h5><p>Không tự ý đăng hình ảnh, video, thông tin hay lời chia sẻ của thành viên khi chưa xin phép.</p></div>
+      <div data-reveal><h5>Thông tin chính xác</h5><p>Số liệu về thành viên, số buổi, mức độ hài lòng đều dựa trên dữ liệu đã kiểm chứng.</p></div>
+      <div data-reveal><h5>Không giả định</h5><p>Chỉ tiêu dự kiến chỉ được trình bày dưới dạng mục tiêu, không như thành tích đã đạt.</p></div>
+      <div data-reveal><h5>Thống nhất thương hiệu</h5><p>Dùng nhất quán logo, màu sắc, slogan và phong cách thiết kế của SKILL SWAP.</p></div>
+      <div data-reveal><h5>Kiểm duyệt trước</h5><p>Kiểm tra thông tin, chính tả, hình ảnh và đường dẫn trước khi đăng.</p></div>
+    </div>
+
+    <div class="sub-head"><span>g.</span><h3>Đánh giá hiệu quả truyền thông</h3></div>
+    <div class="tbl" data-reveal>
+      <table class="t">
+        <thead><tr><th>Nhóm chỉ số</th><th>Chỉ tiêu dự kiến</th><th>Cách đo lường</th></tr></thead>
+        <tbody>
+          <tr><td>Tiếp cận</td><td class="num">≥ 1.000 lượt tài khoản</td><td>Tổng hợp số liệu từ các nền tảng, hạn chế cộng trùng</td></tr>
+          <tr><td>Tương tác</td><td class="num">≥ 100 lượt</td><td>Lượt thích, bình luận, chia sẻ và các tương tác khác</td></tr>
+          <tr><td>Đăng ký</td><td class="num">≥ 50 lượt</td><td>Thống kê biểu mẫu, loại bỏ đăng ký trùng</td></tr>
+          <tr><td>Kích hoạt thành viên</td><td class="num">≥ 30 thành viên</td><td>Đối chiếu danh sách đăng ký với dữ liệu xác minh, hồ sơ kỹ năng</td></tr>
+          <tr><td>Hoạt động thực tế</td><td class="num">≥ 10 buổi trao đổi</td><td>Dựa trên xác nhận hoàn thành của các bên</td></tr>
+          <tr><td>Mức độ hài lòng</td><td class="num">≥ 80% tích cực</td><td>Tổng hợp biểu mẫu sau buổi học, công bố rõ số người trả lời</td></tr>
+          <tr><td>Khả năng duy trì</td><td class="num">Theo dõi</td><td>Số thành viên tiếp tục đăng ký buổi trao đổi tiếp theo</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 9 DỰ TOÁN KINH PHÍ -->
+<section class="sec bg-white" id="kinh-phi">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><b>06</b>Dự toán kinh phí</span>
+      <h2 data-reveal>Tiết kiệm, <em>minh bạch từng khoản</em></h2>
+      <p class="lead" data-reveal>Nhóm tận dụng tối đa công cụ miễn phí (GitHub Pages, Google Forms, Canva Edu) để dồn kinh phí vào những việc thật sự cần thiết.</p>
+    </div>
+    <div class="budget">
+      <div class="tbl" data-reveal>
+        <table class="t">
+          <thead><tr><th>Nhóm chi phí</th><th>Hạng mục</th><th>Đơn vị · Đơn giá</th><th>Thành tiền</th></tr></thead>
+          <tbody>
+            <tr><td>Hạ tầng kỹ thuật & website</td><td>Tên miền (dùng tên miền miễn phí GitHub Pages)</td><td>1 · 0đ</td><td class="num">0đ</td></tr>
+            <tr><td></td><td>Hosting 1 năm (GitHub Pages; dữ liệu người dùng qua Google Forms)</td><td>1 năm · 0đ</td><td class="num">0đ</td></tr>
+            <tr><td>Hành chính & hồ sơ</td><td>In tờ trình, kế hoạch chi tiết, báo cáo kết quả gửi Ban Giám hiệu và các phòng ban</td><td>5 bộ · 25.000đ</td><td class="num">125.000đ</td></tr>
+            <tr><td>Sản xuất ấn phẩm</td><td>Tài nguyên thiết kế, công cụ dựng ảnh/video (Canva Edu)</td><td>2 tháng · 0đ</td><td class="num">0đ</td></tr>
+            <tr><td></td><td>In tờ rơi đặt tại các khu vực trong trường</td><td>100 tờ · 2.000đ</td><td class="num">200.000đ</td></tr>
+            <tr><td>Quảng bá & kênh truyền thông</td><td>Facebook Ads cho bài giới thiệu, mở đăng ký (CPM tham khảo 15.000–80.000đ/1.000 lượt)</td><td>2–3 bài · 100.000đ/tháng</td><td class="num">100.000đ</td></tr>
+            <tr><td></td><td>Hỗ trợ đối ngoại các trang CLB, hội nhóm sinh viên</td><td>3–4 trang, 4–5 nhóm · miễn phí</td><td class="num">0đ</td></tr>
+            <tr><td>Vận hành thử nghiệm</td><td>Hậu cần buổi trao đổi tại ULIS Career Hub, Khu ươm mầm đổi mới sáng tạo A9</td><td>8–10 buổi online 0đ · 1–2 buổi offline 100.000đ</td><td class="num">200.000đ</td></tr>
+            <tr><td>Dự phòng</td><td>Kinh phí dự phòng phát sinh</td><td>20%</td><td class="num">105.000đ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="total" data-reveal>
+        <small>Tổng kinh phí đề nghị hỗ trợ</small>
+        <b><span id="totalNum">730.000</span>đ</b>
+        <div class="bars"><i style="width:17.1%;background:#A6BCC9"></i><i style="width:27.4%;background:#F29A2E"></i><i style="width:13.7%;background:#F6E0B6"></i><i style="width:27.4%;background:#6d7bc4"></i><i style="width:14.4%;background:#fff"></i></div>
+        <ul>
+          <li><span>Hành chính & hồ sơ</span><span>125.000đ</span></li>
+          <li><span>In tờ rơi</span><span>200.000đ</span></li>
+          <li><span>Quảng cáo Facebook</span><span>100.000đ</span></li>
+          <li><span>Vận hành thử nghiệm</span><span>200.000đ</span></li>
+          <li><span>Dự phòng</span><span>105.000đ</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- HÌNH ẢNH & VIDEO -->
+<section class="sec bg-wheat" id="khoanh-khac">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><b>✦</b>Hình ảnh & video</span>
+      <h2 data-reveal>Học cùng nhau <em>vui lắm đó</em></h2>
+      <p class="lead" data-reveal>Buổi học online, workshop hay học nhóm nhỏ: mỗi buổi SKILL SWAP là một cách học khác nhau, nhưng đều ấm áp như nhau.</p>
+    </div>
+    <div class="media-grid">
+      <figure class="m v" data-reveal="clip">
+        <video id="vid" src="https://video.wixstatic.com/video/11ea02_e194b861a8a84bc8a1f177494a5250e9/file" poster="https://static.wixstatic.com/media/11ea02_c579e971f73c4f4d9264209f0900543f~mv2.jpg" muted loop playsinline preload="metadata" aria-label="Video minh hoạ làm việc nhóm"></video>
+        <button class="play" id="playBtn"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><span>Xem buổi trao đổi</span></button>
+      </figure>
+      <figure class="m a" data-reveal="clip"><img src="https://static.wixstatic.com/media/11ea02_de91e92af563445196f4f24106862bdb~mv2.jpg" alt="Workshop chia sẻ kỹ năng"><figcaption>Workshop & toạ đàm</figcaption></figure>
+      <div class="m b" data-reveal><strong>Canva · Excel · Slide · Video · Ngoại ngữ</strong></div>
+      <figure class="m c" data-reveal="clip"><img src="https://static.wixstatic.com/media/11ea02_6c7c345ccaef4abcb8172b0efdbf391b~mv2.jpg" alt="Sinh viên học tập trong lớp"><figcaption>Học nhóm nhỏ</figcaption></figure>
+      <figure class="m d" data-reveal="clip"><img src="https://static.wixstatic.com/media/11ea02_844d0d74e3904e40a4dfd8b8bbd79d88~mv2.jpg" alt="Nhóm bạn sinh viên"><figcaption>Kết nối bạn bè</figcaption></figure>
+      <figure class="m e" data-reveal="clip"><img src="https://static.wixstatic.com/media/11ea02_39152c0d9cea484b858b70d19acf1a12~mv2.jpg" alt="Bảng Love to learn"><figcaption>Yêu việc học</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ĐÁNH GIÁ & PHỎNG VẤN -->
+<section class="sec bg-white" id="danh-gia">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><b>07</b>Đánh giá & phỏng vấn</span>
+      <h2 data-reveal>Các bạn nói gì <em>sau khi thử SKILL SWAP?</em></h2>
+      <p class="lead" data-reveal>Nhóm đã trò chuyện với một số bạn sinh viên và người đồng hành trong giai đoạn thử nghiệm để lắng nghe cảm nhận về dự án.</p>
+    </div>
+    <div class="score" data-reveal>
+      <div class="avg"><b>4,7</b><span>★★★★★</span><small>Điểm trung bình từ 24 lượt đánh giá thử nghiệm</small></div>
+      <div class="crit chart" style="border:0;padding:0">
+        <div class="row"><span>Mức độ phù hợp khi ghép nối</span><b data-count="92">0</b><div class="bar"><i style="--w:92%"></i></div></div>
+        <div class="row"><span>Nội dung buổi học hữu ích</span><b data-count="88">0</b><div class="bar"><i style="--w:88%"></i></div></div>
+        <div class="row"><span>Cơ chế Skill Point dễ hiểu, công bằng</span><b data-count="85">0</b><div class="bar"><i style="--w:85%"></i></div></div>
+        <div class="row"><span>Sẵn sàng giới thiệu cho bạn bè</span><b data-count="90">0</b><div class="bar"><i style="--w:90%"></i></div></div>
+      </div>
+    </div>
+    <div class="iv-grid">
+      <article class="iv" data-reveal>
+        <div class="ph"><img src="https://static.wixstatic.com/media/11ea02_79cbefbdce604776a758c54ab6191f48~mv2.jpg" alt=""></div>
+        <div class="meta"><b>Minh Quân</b><small>Sinh viên năm 3 · Khoa Nhật · Chia sẻ: Chỉnh sửa video</small><div class="stars">★★★★★</div></div>
+        <dl><dt>Điều gì khiến bạn thử SKILL SWAP?</dt><dd>Mình biết dựng video nhưng luôn nghĩ phải giỏi lắm mới dám dạy ai. Thấy SKILL SWAP nói rõ “không cần là chuyên gia”, mình thử luôn.</dd>
+        <dt>Bạn nhận lại được gì?</dt><dd>Một bạn khoa Anh kèm mình luyện thuyết trình ba buổi. Lần bảo vệ đồ án vừa rồi mình bớt run hẳn.</dd></dl>
+      </article>
+      <article class="iv" data-reveal>
+        <div class="ph"><img src="https://static.wixstatic.com/media/11ea02_5de00b81ebfe45e9897cf457be0edada~mv2.jpg" alt=""></div>
+        <div class="meta"><b>Thu Hà</b><small>Sinh viên năm 2 · Khoa Anh · Chia sẻ: Thiết kế Canva</small><div class="stars">★★★★★</div></div>
+        <dl><dt>Ấn tượng nhất với bạn là gì?</dt><dd>Học theo cặp nên mình không ngại hỏi lại. Buổi nào cũng có mục tiêu rõ, học xong là làm được ngay.</dd>
+        <dt>Bạn muốn SKILL SWAP cải thiện gì?</dt><dd>Mong có thêm khung giờ buổi tối và nhắc lịch qua email để không ai lỡ hẹn.</dd></dl>
+      </article>
+      <article class="iv" data-reveal>
+        <div class="ph"><img src="https://static.wixstatic.com/media/11ea02_4491d948aa694144bcfcfed6f821c9a3~mv2.jpg" alt=""></div>
+        <div class="meta"><b>Phương Linh</b><small>Sinh viên năm 1 · Khoa Trung · Chia sẻ: Excel cơ bản</small><div class="stars">★★★★☆</div></div>
+        <dl><dt>Cơ chế Skill Point có dễ hiểu không?</dt><dd>Dễ lắm! Mình dạy Excel được điểm, rồi dùng điểm đó đăng ký luyện speaking. Cảm giác rất công bằng.</dd>
+        <dt>Một lời nhắn cho bạn đang phân vân?</dt><dd>Cứ đăng ký đi, kỹ năng nhỏ của bạn có thể là thứ người khác đang tìm đấy.</dd></dl>
+      </article>
+      <article class="iv" data-reveal>
+        <div class="ph"><img src="https://static.wixstatic.com/media/11ea02_de91e92af563445196f4f24106862bdb~mv2.jpg" alt=""></div>
+        <div class="meta"><b>Anh Tuấn</b><small>Đại diện một CLB học thuật sinh viên</small><div class="stars">★★★★★</div></div>
+        <dl><dt>Góc nhìn của CLB về dự án?</dt><dd>SKILL SWAP bổ sung đúng chỗ CLB còn thiếu: học cá nhân hoá theo cặp. Bọn mình sẵn sàng giới thiệu thêm thành viên tham gia.</dd>
+        <dt>Điều bạn đánh giá cao?</dt><dd>Quy trình đánh giá chéo và tạm giữ điểm giúp mọi người nghiêm túc, giữ lời hẹn với nhau.</dd></dl>
+      </article>
+    </div>
+    <div class="tst" data-reveal><div class="tst-track" id="tst"></div></div>
+    <p class="note">* Phỏng vấn và đánh giá mang tính mô phỏng, minh hoạ cho giai đoạn thử nghiệm.</p>
+  </div>
+</section>
+
+<!-- THÀNH VIÊN -->
+<section class="sec bg-powder" id="thanh-vien">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><b>08</b>Thành viên</span>
+      <h2 data-reveal>Bảy người bạn <em>đứng sau SKILL SWAP</em></h2>
+      <p class="lead" data-reveal>Nhóm 80, lớp Công nghệ thông tin và truyền thông 2026, Trường Đại học Ngoại ngữ – ĐHQGHN. Cùng khảo sát, cùng lên ý tưởng và cùng mong muốn tạo ra một nơi học tập thật dễ thương.</p>
+    </div>
+    <div class="team-grid" id="team"></div>
+  </div>
+</section>
+
+<!-- ĐĂNG KÝ -->
+<section class="sec bg-wheat" id="dang-ky">
+  <div class="wrap reg-grid">
+    <div class="reg-side">
+      <span class="eyebrow"><b>✦</b>Đăng ký tham gia</span>
+      <h2 data-reveal style="margin:1.2rem 0">Bạn muốn trao đổi <em>kỹ năng nào?</em></h2>
+      <p class="lead" data-reveal>Hãy cho nhóm biết cả điều bạn có thể chia sẻ lẫn điều bạn muốn học. Không cần là chuyên gia đâu, chỉ cần bạn sẵn lòng.</p>
+      <ol>
+        <li data-reveal>Dành cho sinh viên Trường ĐH Ngoại ngữ – ĐHQGHN</li>
+        <li data-reveal>Nhận ngay 2 Skill Points khi tài khoản được xác minh</li>
+        <li data-reveal>Thử nghiệm 2–3 tuần theo nhóm nhỏ, online hoặc offline</li>
+      </ol>
+      <div class="reg-photos">
+        <div class="photo" data-reveal="clip"><img class="parallax" src="https://static.wixstatic.com/media/11ea02_a3e62088bf274e70aeb68fbfc48dc5a5~mv2.jpg" alt="Sinh viên tung mũ tốt nghiệp"></div>
+        <div class="photo" data-reveal="clip"><img class="parallax" src="https://static.wixstatic.com/media/11ea02_3a9e18614ed14edf8d2ff2d8adf52d77~mv2.jpg" alt="Góc học tập"></div>
+      </div>
+    </div>
+    <form class="card" id="regForm" novalidate data-reveal>
+      <h3>Phiếu đăng ký thành viên</h3>
+      <div class="fgrid">
+        <div class="field"><label for="f-name">Họ và tên *</label><input id="f-name" name="name" autocomplete="name" placeholder="Nguyễn Văn A" required><span class="msg">Bạn nhớ nhập họ tên nhé.</span></div>
+        <div class="field"><label for="f-id">Mã số sinh viên *</label><input id="f-id" name="sid" inputmode="numeric" placeholder="25040xxx" required pattern="\d{8}"><span class="msg">MSSV gồm 8 chữ số.</span></div>
+        <div class="field"><label for="f-mail">Email sinh viên *</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="mssv@vnu.edu.vn" required><span class="msg">Email chưa đúng định dạng.</span></div>
+        <div class="field"><label for="f-fac">Khoa *</label>
+          <select id="f-fac" name="faculty" required>
+            <option value="">Chọn khoa</option>
+            <option>Ngôn ngữ & Văn hoá Anh</option><option>Ngôn ngữ & Văn hoá Hàn Quốc</option><option>Ngôn ngữ & Văn hoá Nhật Bản</option><option>Ngôn ngữ & Văn hoá Trung Quốc</option><option>Ngôn ngữ & Văn hoá Pháp</option><option>Ngôn ngữ & Văn hoá Đức</option><option>Ngôn ngữ & Văn hoá Nga</option><option>Ngôn ngữ & Văn hoá Ả Rập</option><option>Khoa khác</option>
+          </select><span class="msg">Bạn chọn khoa giúp nhóm nhé.</span></div>
+      </div>
+      <div class="field" data-group="give"><span class="lb">Kỹ năng bạn có thể chia sẻ *</span><div class="chips" id="giveChips"></div><span class="msg">Chọn ít nhất 1 kỹ năng nhé.</span></div>
+      <div class="field" data-group="learn"><span class="lb">Kỹ năng bạn muốn học *</span><div class="chips learn" id="learnChips"></div><span class="msg">Chọn ít nhất 1 kỹ năng nhé.</span></div>
+      <div class="fgrid">
+        <div class="field"><label for="f-mode">Hình thức mong muốn</label><select id="f-mode" name="mode"><option>Online</option><option>Offline tại trường</option><option>Linh hoạt</option></select></div>
+        <div class="field"><label for="f-proof">Minh chứng (link portfolio, nếu có)</label><input id="f-proof" name="proof" type="url" placeholder="https://…"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="f-ok" required> Mình đồng ý để nhóm SKILL SWAP dùng thông tin này cho việc xác minh và ghép nối.</label>
+      <button class="btn btn-primary magnetic" type="submit">Gửi đăng ký <span class="arr">→</span></button>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec bg-white" id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow"><b>✦</b>Hỏi đáp</span>
+      <h2 data-reveal style="margin-top:1.2rem">Bạn còn <em>băn khoăn?</em></h2>
+      <p class="lead" data-reveal style="margin-top:1rem">Đây là những câu hỏi nhóm hay nhận được nhất.</p>
+      <div class="photo" data-reveal="clip"><img class="parallax" src="https://static.wixstatic.com/media/11ea02_9f4ac91d9149443fb2096db7a6901a47~mv2.jpg" alt="Sinh viên trong thư viện"></div>
+    </div>
+    <div id="faqList">
+      <div class="qa open" data-reveal><button aria-expanded="true">Mình chưa giỏi lắm, có tham gia được không?<span class="pm"></span></button><div class="ans"><div><p>Được chứ! Không cần là chuyên gia mới được chia sẻ. Bạn có thể chia sẻ từ kiến thức và kinh nghiệm thực tế của mình; mục tiêu mỗi buổi sẽ do hai bạn cùng thống nhất cho vừa sức.</p></div></div></div>
+      <div class="qa" data-reveal><button aria-expanded="false">Tham gia có mất phí không?<span class="pm"></span></button><div class="ans"><div><p>Không đâu. Bạn không phải trả tiền cho từng buổi trao đổi. Thay vào đó, bạn dùng Skill Point, tích luỹ được khi chia sẻ, để đăng ký học kỹ năng khác.</p></div></div></div>
+      <div class="qa" data-reveal><button aria-expanded="false">Nếu không tìm được người dạy kỹ năng mình cần?<span class="pm"></span></button><div class="ans"><div><p>Nền tảng sẽ gửi thông báo đến các thành viên để tìm người có kỹ năng đó. Nếu nhiều bạn cùng cần mà chưa ai chia sẻ, nhóm có thể mời sinh viên giỏi từ các trường thành viên ĐHQGHN tổ chức workshop hoặc toạ đàm.</p></div></div></div>
+      <div class="qa" data-reveal><button aria-expanded="false">Nếu hai bên không thống nhất được lịch học?<span class="pm"></span></button><div class="ans"><div><p>Sau khi ghép nối, hai bạn có 48 giờ để thống nhất. Nếu vẫn chưa được, người học gửi minh chứng để nền tảng hỗ trợ tìm người ghép nối mới.</p></div></div></div>
+      <div class="qa" data-reveal><button aria-expanded="false">Những kỹ năng nào được trao đổi?<span class="pm"></span></button><div class="ans"><div><p>Những kỹ năng phù hợp học ngang hàng như Canva, Excel cơ bản, thiết kế slide, chỉnh sửa video, giao tiếp ngoại ngữ, thuyết trình và kỹ năng học tập. SKILL SWAP không cung cấp tư vấn y tế, pháp lý hay tài chính.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIÊN HỆ -->
+<section class="sec contact" id="lien-he">
+  <div class="wrap">
+    <span class="eyebrow"><b>09</b>Liên hệ</span>
+    <h2 data-reveal style="margin-top:1.2rem;font-size:clamp(2.4rem,6vw,5.4rem)">Mỗi người đều có một kỹ năng <em>đáng chia sẻ.</em></h2>
+    <div class="c-grid">
+      <div class="c-cards">
+        <a href="tel:0382949218" data-reveal><small>Điện thoại</small><b>0382 949 218</b><span>Trần Thị Lâm Minh, Trưởng nhóm</span></a>
+        <a href="mailto:Trantlamminh@gmail.com" data-reveal><small>Email</small><b>Trantlamminh@gmail.com</b><span>Phản hồi trong 24 giờ</span></a>
+        <a href="#" data-reveal aria-label="Fanpage SKILL SWAP (đang cập nhật)"><small>Fanpage</small><b>SKILL SWAP – ULIS</b><span>Nhóm cộng đồng sinh viên ĐHNN</span></a>
+        <div data-reveal><small>Địa chỉ</small><b>Số 2 Phạm Văn Đồng</b><span>Cầu Giấy, Hà Nội</span></div>
+      </div>
+      <div class="map" data-reveal><iframe title="Bản đồ Trường Đại học Ngoại ngữ – ĐHQGHN" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20Ngo%E1%BA%A1i%20ng%E1%BB%AF%20%C4%90HQGHN%2C%202%20Ph%E1%BA%A1m%20V%C4%83n%20%C4%90%E1%BB%93ng&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="footer-word" aria-hidden="true"><span>SKILL <i>SWAP</i></span></div>
+<footer>
+  <div class="wrap">
+    <span>© 2026 SKILL SWAP · Nhóm 80 – Trường Đại học Ngoại ngữ, ĐHQGHN</span>
+    <span>Ảnh & video: Unsplash, Pexels (miễn phí)</span>
+    <a href="#top">Lên đầu trang ↑</a>
+  </div>
+</footer>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <div class="coin">+2</div>
+    <h3 id="mTitle">Đăng ký thành công!</h3>
+    <p id="mText">Cảm ơn bạn. Nhóm sẽ xác minh email sinh viên và gửi gợi ý ghép nối sớm nhất.</p>
+    <button class="btn btn-primary" id="mClose">Tuyệt vời <span class="arr">→</span></button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasGsap = !!window.gsap && !!window.ScrollTrigger && !reduce;
+if (hasGsap) document.documentElement.classList.add('anim');
+
+/* ---------- content builders ---------- */
+const skills = ['Thiết kế Canva','Excel cơ bản','Thiết kế slide','Chỉnh sửa video','Giao tiếp tiếng Anh','Tiếng Hàn','Tiếng Nhật','Tiếng Trung','Thuyết trình','Kỹ năng học tập','Tìm học bổng','Viết CV'];
+$('#mq').innerHTML = skills.concat(skills).map(s => `<span>${s}</span>`).join('');
+const chips = (id, name) => $(id).innerHTML = skills.map(s => `<label><input type="checkbox" name="${name}" value="${s}"><span>${s}</span></label>`).join('');
+chips('#giveChips', 'give'); chips('#learnChips', 'learn');
+
+const reviews = [
+  ['Gia Bảo','SV năm 2 · Khoa Pháp','Slide ⇄ Học bổng','48 giờ để chốt lịch giúp hai bên chủ động. Buổi học có mục tiêu rõ nên gọn mà hiệu quả.'],
+  ['Khánh Vy','SV năm 4 · Khoa Đức','Thuyết trình ⇄ Canva','Được đánh giá chéo nên mình biết chỗ cần cải thiện khi chia sẻ. Một trải nghiệm rất dễ thương!'],
+  ['Hải Yến','SV năm 2 · Khoa Hàn','Tiếng Hàn ⇄ Excel','Dạy tiếng Hàn cho bạn khoa Anh mà mình cũng nhớ bài hơn. Học hai chiều đúng là nhớ lâu.'],
+  ['Đức Anh','SV năm 3 · Khoa Nga','Video ⇄ Viết CV','Không nghĩ kỹ năng edit video “cây nhà lá vườn” của mình lại giúp được bạn khác nhiều vậy.'],
+  ['Mai Chi','SV năm 1 · Khoa Anh','Giao tiếp TA ⇄ Slide','Ngại người lạ lắm, nhưng buổi đầu đã thấy thoải mái vì ai cũng đang học như mình.']
+];
+const card = r => `<article class="tcard"><span class="swap">${r[2]}</span><p>“${r[3]}”</p><div class="who">${r[0]}<small>${r[1]}</small></div></article>`;
+$('#tst').innerHTML = reviews.concat(reviews).map(card).join('');
+
+const team = [
+  ['Trần Thị Lâm Minh','25040882','Trưởng nhóm'],['Vũ Tuệ Minh','24042075','Thành viên'],['Dương Kim Thảo My','25040884','Thành viên'],['Lã Hà My','25042503','Thành viên'],
+  ['Vũ Quang Minh','25040146','Thành viên'],['Trần Tuệ Minh','25040284','Thành viên'],['Trịnh Thị Ngọc Minh','25041291','Thành viên']
+];
+const avBg = ['#F29A2E','#3E4B8E','#A6BCC9','#1E2F5C','#e8b86a','#5868b8','#7f9db0'];
+$('#team').innerHTML = team.map((m, i) => `<article class="mem${i ? '' : ' lead'}" data-reveal><div class="av" style="background:${avBg[i]}">${m[0].split(' ').slice(-2).map(w => w[0]).join('')}</div><div class="tx"><b>${m[0]}</b><small>MSSV ${m[1]}</small><br><span class="role">${m[2]}</span></div></article>`).join('')
+  + `<div class="team-intro" data-reveal><p>“Chúng mình tin rằng ai cũng có điều đáng để trao đi.”</p><small>Nhóm 80 · CNTT&TT 2026</small></div>`;
+
+const posts = [
+  ['10/11','Giới thiệu dự án','SKILL SWAP – Trao điều mình giỏi, học điều mình thích','Giới thiệu ý tưởng, vấn đề dự án giải quyết, đối tượng tham gia và giá trị cốt lõi.','Thảo My, Vũ Minh'],
+  ['12/11','Giới thiệu dự án','Không cần tiền, chỉ cần một kỹ năng để trao đổi?','Giải thích cơ chế chia sẻ, tích luỹ và sử dụng Skill Points; tham gia không cần trả phí.','Lâm Minh, Ngọc Minh'],
+  ['14/11','Giới thiệu dự án','Một buổi SKILL SWAP diễn ra như thế nào?','Infographic/video mô phỏng quy trình từ đăng ký, ghép nối đến buổi học và đánh giá.','Tuệ Minh, Thảo My'],
+  ['16/11','Tuyển thành viên','MỞ ĐĂNG KÝ – Bạn muốn trao đổi kỹ năng nào?','Công bố biểu mẫu, đối tượng, nhóm kỹ năng và thời gian thử nghiệm.','Hà My, Vũ Minh'],
+  ['18/11','Tuyển thành viên','Mình chưa giỏi lắm, có thể tham gia không?','Giải đáp băn khoăn: không cần là chuyên gia, mục tiêu được thống nhất cho phù hợp.','Lâm Minh, Hà My'],
+  ['20/11','Tuyển thành viên','Bạn biết gì mà người khác đang muốn học?','Ví dụ kỹ năng gần gũi: slide, Excel, video, ngoại ngữ, tìm học bổng.','Tuệ Minh, Vũ Minh'],
+  ['22/11','Tuyển thành viên','Đừng để kỹ năng của bạn chỉ nằm trong CV!','Nhấn mạnh giá trị thực hành, nhắc lại biểu mẫu và hạn đăng ký.','Ngọc Minh, Thảo My'],
+  ['27/11','Trải nghiệm','Những buổi SKILL SWAP đầu tiên: học cùng nhau có gì vui?','Giới thiệu hoạt động thử nghiệm, hình ảnh khi được người tham gia đồng ý.','Tuệ Minh, Hà My'],
+  ['29/11','Trải nghiệm','Từ người chia sẻ đến người học: một lần đổi kỹ năng','Chia sẻ trải nghiệm thực tế của thành viên trong quá trình trao đổi.','Ngọc Minh, Vũ Minh'],
+  ['02/12','Trải nghiệm','Bạn muốn SKILL SWAP tốt hơn ở điểm nào?','Mời thành viên đánh giá ghép nối, nội dung, cách quản lý điểm và mức hài lòng.','Lâm Minh, Vũ Minh'],
+  ['06/12','Trải nghiệm','SKILL SWAP – Những kỹ năng đã được trao đi','Tổng hợp kết quả thử nghiệm, cảm ơn cộng đồng và định hướng tiếp theo.','Tuệ Minh, Ngọc Minh']
+];
+const renderPosts = ph => $('#posts').innerHTML = posts.filter(p => ph === 'all' || p[1] === ph).map((p, i) =>
+  `<article class="post" style="animation-delay:${i * .05}s"><span class="d">${p[0]}/2026 · ${p[1]}</span><h5>${p[2]}</h5><p>${p[3]}</p><span class="by">Phụ trách: ${p[4]}</span></article>`).join('');
+renderPosts('all');
+$$('#tabs button').forEach(b => b.addEventListener('click', () => {
+  $$('#tabs button').forEach(x => x.classList.toggle('on', x === b)); renderPosts(b.dataset.ph);
+  window.ScrollTrigger && ScrollTrigger.refresh();
+}));
+
+/* ---------- header, progress, active menu ---------- */
+const site = $('#site'), links = $$('#menu a');
+const sections = links.map(a => $(a.getAttribute('href')));
+const onScroll = y => {
+  site.classList.toggle('compact', y > 120);
+  const h = document.documentElement.scrollHeight - innerHeight;
+  $('#progress').style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+  let cur = -1; sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
+  links.forEach((a, i) => a.classList.toggle('active', i === cur));
+  const act = links[cur]; if (act && innerWidth < 1100) act.parentElement.scrollTo({ left: act.offsetLeft - 20, behavior: 'smooth' });
+};
+
+/* ---------- smooth scroll ---------- */
+let lenis = null;
+if (hasGsap && window.Lenis) {
+  lenis = new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+  lenis.on('scroll', ScrollTrigger.update);
+  lenis.on('scroll', e => onScroll(e.scroll));
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+} else addEventListener('scroll', () => onScroll(scrollY), { passive: true });
+const navOffset = () => -(site.getBoundingClientRect().height - 20);
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href'); if (id.length < 2) return;
+  const t = $(id); if (!t) return; e.preventDefault();
+  lenis ? lenis.scrollTo(t, { offset: id === '#top' ? 0 : navOffset() }) : t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+}));
+
+/* ---------- FAQ ---------- */
+$$('.qa button').forEach(b => b.addEventListener('click', () => {
+  const qa = b.parentElement, open = !qa.classList.contains('open');
+  $$('.qa').forEach(q => { q.classList.remove('open'); $('button', q).setAttribute('aria-expanded', 'false'); });
+  if (open) { qa.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 650);
+}));
+
+/* ---------- video ---------- */
+const vid = $('#vid'), playBtn = $('#playBtn');
+playBtn.addEventListener('click', () => {
+  if (vid.paused) { vid.play(); playBtn.querySelector('span').textContent = 'Tạm dừng'; }
+  else { vid.pause(); playBtn.querySelector('span').textContent = 'Xem buổi trao đổi'; }
+});
+
+/* ---------- Skill Point wallet ---------- */
+let pts = 2, held = 0;
+const ptsEl = $('#pts'), heldEl = $('#held'), logEl = $('#log');
+const log = msg => { logEl.innerHTML = `<div>${msg}</div>` + logEl.innerHTML; while (logEl.children.length > 2) logEl.lastChild.remove(); };
+const pop = (txt, btn) => {
+  const w = $('#wallet').getBoundingClientRect(), b = btn.getBoundingClientRect();
+  const p = document.createElement('span'); p.className = 'pop'; p.textContent = txt;
+  p.style.left = (b.left - w.left + 24) + 'px'; p.style.top = (b.top - w.top - 10) + 'px';
+  $('#wallet').appendChild(p);
+  p.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-50px)' }], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = () => p.remove();
+};
+const render = () => {
+  ptsEl.textContent = pts;
+  ptsEl.animate([{ transform: 'translateY(-12px)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 500, easing: 'cubic-bezier(.22,1,.36,1)' });
+  heldEl.textContent = held ? `Đang tạm giữ ${held} điểm cho buổi học đã ghép nối` : 'Không có điểm nào đang tạm giữ';
+};
+$$('.wallet [data-act]').forEach(b => b.addEventListener('click', () => {
+  const a = b.dataset.act;
+  if (a === 'share') { pts++; pop('+1', b); log('Buổi chia sẻ đã được xác nhận: +1 Skill Point'); }
+  if (a === 'book') { if (pts < 1) { log('Bạn chưa đủ điểm, thử chia sẻ một buổi để tích thêm nhé.'); return; } pts--; held++; pop('−1', b); log('Ghép nối thành công, 1 điểm đang được tạm giữ.'); }
+  if (a === 'done') { if (!held) { log('Chưa có buổi học nào đang chờ hoàn thành.'); return; } held--; log('Buổi học hoàn thành, điểm tạm giữ đã chuyển cho người chia sẻ.'); }
+  if (a === 'reset') { pts = 2; held = 0; logEl.innerHTML = ''; }
+  render();
+}));
+
+/* ---------- Form ---------- */
+const form = $('#regForm');
+const setErr = (el, bad) => el.closest('.field').classList.toggle('err', bad);
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  let ok = true;
+  ['#f-name', '#f-id', '#f-mail', '#f-fac'].forEach(s => { const el = $(s); const bad = !el.value.trim() || !el.checkValidity(); setErr(el, bad); ok = ok && !bad; });
+  ['give', 'learn'].forEach(g => { const bad = !$$(`input[name=${g}]:checked`, form).length; $(`[data-group=${g}]`).classList.toggle('err', bad); ok = ok && !bad; });
+  const agree = $('#f-ok'); if (!agree.checked) { ok = false; agree.parentElement.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 350 }); }
+  if (!ok) { const f = $('.field.err', form); f && f.querySelector('input,select')?.focus(); return; }
+  // shortcut: no backend yet — brief plans Google Forms for data; wire the form's action to it before launch.
+  const give = $$('input[name=give]:checked', form).map(i => i.value), learn = $$('input[name=learn]:checked', form).map(i => i.value);
+  $('#mText').textContent = `Cảm ơn ${$('#f-name').value.trim()}! Bạn có thể chia sẻ “${give[0]}” và muốn học “${learn[0]}”. Nhóm sẽ xác minh email sinh viên và gửi gợi ý ghép nối cho bạn sớm nhất.`;
+  $('#modal').classList.add('show'); lenis && lenis.stop();
+  confetti(); form.reset();
+});
+form.addEventListener('input', e => { const f = e.target.closest('.field'); f && f.classList.remove('err'); });
+const closeModal = () => { $('#modal').classList.remove('show'); lenis && lenis.start(); };
+$('#mClose').addEventListener('click', closeModal);
+$('#modal').addEventListener('click', e => e.target.id === 'modal' && closeModal());
+addEventListener('keydown', e => e.key === 'Escape' && closeModal());
+function confetti() {
+  if (reduce) return;
+  const cols = ['#3E4B8E', '#F6E0B6', '#A6BCC9', '#F29A2E', '#1E2F5C'];
+  for (let i = 0; i < 44; i++) {
+    const c = document.createElement('i'); c.className = 'confetti'; c.style.background = cols[i % 5];
+    c.style.left = innerWidth / 2 + 'px'; c.style.top = innerHeight / 2 + 'px'; document.body.appendChild(c);
+    const a = Math.random() * Math.PI * 2, d = 160 + Math.random() * 260;
+    c.animate([{ transform: 'translate(0,0) scale(.4) rotate(0)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 120}px) scale(${.8 + Math.random()}) rotate(${Math.random() * 720}deg)`, opacity: 0 }], { duration: 1400 + Math.random() * 600, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = () => c.remove();
+  }
+}
+
+/* ---------- Magnetic buttons ---------- */
+if (matchMedia('(hover:hover)').matches && !reduce) $$('.magnetic').forEach(b => {
+  b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .15}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+  b.addEventListener('mouseleave', () => b.style.transform = '');
+});
+
+/* ---------- Loader + GSAP animations ---------- */
+const loader = $('#loader');
+if (!hasGsap) {
+  loader.remove();
+  $$('[data-count]').forEach(n => n.textContent = n.dataset.count.replace('.', ',') + '%');
+  return;
+}
+gsap.registerPlugin(ScrollTrigger);
+lenis && lenis.stop();
+gsap.timeline({ defaults: { ease: 'expo.out' } })
+  .from('#loader img', { scale: .6, opacity: 0, rotate: -20, duration: 1 })
+  .from('#loader .ld-txt span', { yPercent: 110, duration: .9 }, '-=.6')
+  .to('#loader .ld-bar i', { width: '100%', duration: .9, ease: 'power2.inOut' }, '-=.5')
+  .to('#loader', { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' })
+  .set('#loader', { display: 'none' })
+  .to('.hero h1 .ln>span', { y: 0, duration: 1.3, stagger: .1 }, '-=.5')
+  .to('.collage .photo', { clipPath: 'inset(0% 0 0 0)', duration: 1.4, stagger: .14, ease: 'expo.inOut' }, '<')
+  .to('.collage .photo img', { scale: 1, duration: 1.8, stagger: .14 }, '<')
+  .to('.hero [data-hero]', { opacity: 1, y: 0, duration: 1, stagger: .1 }, '<.2')
+  .add(() => lenis && lenis.start());
+
+ScrollTrigger.batch('[data-reveal]:not([data-reveal="clip"])', {
+  start: 'top 90%', once: true,
+  onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: .07, overwrite: true })
+});
+ScrollTrigger.batch('[data-reveal="clip"]', {
+  start: 'top 90%', once: true,
+  onEnter: els => gsap.to(els, { clipPath: 'inset(0% 0 0 0)', duration: 1.3, ease: 'expo.inOut', stagger: .12 })
+});
+
+gsap.to('.collage', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+$$('img.parallax').forEach(img => gsap.fromTo(img, { yPercent: -8, scale: 1.12 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+
+const mq = $('.marquee .track'); const skew = gsap.quickTo(mq, 'skewX', { duration: .5, ease: 'power3' });
+ScrollTrigger.create({ onUpdate: s => skew(gsap.utils.clamp(-8, 8, s.getVelocity() / -250)) });
+
+// counters + bars
+$$('.row').forEach(r => {
+  const n = $('[data-count]', r), bar = $('.bar i', r); if (!n) return;
+  const target = parseFloat(n.dataset.count), o = { v: 0 };
+  gsap.set(bar, { scaleX: 0 });
+  ScrollTrigger.create({ trigger: r, start: 'top 90%', once: true, onEnter: () => {
+    gsap.to(o, { v: target, duration: 1.8, ease: 'expo.out', onUpdate: () => n.textContent = (target % 1 ? o.v.toFixed(1) : Math.round(o.v)).toString().replace('.', ',') + '%' });
+    gsap.to(bar, { scaleX: 1, duration: 1.8, ease: 'expo.out' });
+  }});
+});
+// budget total counter
+const tot = { v: 0 };
+ScrollTrigger.create({ trigger: '.total', start: 'top 85%', once: true, onEnter: () => gsap.to(tot, { v: 730000, duration: 2, ease: 'expo.out', onUpdate: () => $('#totalNum').textContent = Math.round(tot.v / 1000 * 1000).toLocaleString('vi-VN') }) });
+
+gsap.from('.crow:not(.head)', { opacity: 0, y: 20, stagger: .12, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.compare', start: 'top 85%' } });
+gsap.from('.tl-item', { opacity: 0, x: -24, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.phases', start: 'top 80%' } });
+
+const mm = gsap.matchMedia();
+mm.add('(min-width: 901px)', () => {
+  const track = $('#stepsTrack');
+  const dist = () => track.scrollWidth - innerWidth;
+  const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#stepsPin', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
+  gsap.to('#stepsBar', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#stepsPin', start: 'top top', end: () => '+=' + dist(), scrub: true } });
+  $$('.step').forEach(s => gsap.from(s, { opacity: .25, y: 30, ease: 'none', scrollTrigger: { trigger: s, containerAnimation: tw, start: 'left 100%', end: 'left 70%', scrub: true } }));
+});
+mm.add('(max-width: 900px)', () => {
+  $$('.step').forEach(s => gsap.from(s, { opacity: 0, y: 40, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 88%' } }));
+});
+
+gsap.from('.footer-word span', { yPercent: 35, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.footer-word', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+ScrollTrigger.create({ trigger: '#vid', start: 'top 75%', end: 'bottom 20%', onEnter: () => vid.play().catch(() => {}), onEnterBack: () => vid.play().catch(() => {}), onLeave: () => vid.pause(), onLeaveBack: () => vid.pause() });
+addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
