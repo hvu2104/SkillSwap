@@ -292,8 +292,8 @@ table.t tr:hover td{background:var(--wheat-l)}
 .m.b{grid-column:span 5;grid-row:span 1;background:var(--orange);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:1.4rem 1.6rem}
 .m.b strong{font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2.2rem);line-height:1.05}
 .m.c,.m.d,.m.e{grid-column:span 4;grid-row:span 2}
-.play{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:.7rem;padding:.8rem 1.1rem;background:#fff;border-radius:var(--r);font-weight:700;font-size:.86rem;color:var(--navy);z-index:2}
-.play svg{width:12px;height:12px;fill:var(--orange)}
+.intro-video{margin-bottom:clamp(36px,5vw,64px);border-radius:var(--r);overflow:hidden;background:var(--navy);aspect-ratio:16/9;box-shadow:0 40px 80px -50px rgba(30,47,92,.6)}
+.intro-video video{width:100%;height:100%;object-fit:cover;display:block}
 
 /* interviews */
 .iv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -324,7 +324,9 @@ table.t tr:hover td{background:var(--wheat-l)}
 .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .mem{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
 .mem:hover{transform:translateY(-6px);box-shadow:0 24px 50px -30px rgba(30,47,92,.45)}
-.mem .av{aspect-ratio:16/10;display:grid;place-items:center;font-family:var(--serif);font-size:3.4rem;font-weight:600;color:#fff}
+.mem .av{aspect-ratio:4/5;overflow:hidden;background:var(--powder-l)}
+.mem .av img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.mem:hover .av img{transform:scale(1.05)}
 .mem .tx{padding:1.1rem 1.2rem 1.3rem}
 .mem b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
 .mem small{color:var(--muted);font-size:.84rem}
@@ -507,10 +509,9 @@ html.anim .collage .photo{clip-path:inset(100% 0 0 0)}
       <nav class="menu" id="menu" aria-label="Các mục chính">
         <a href="#gioi-thieu">Giới thiệu</a>
         <a href="#y-tuong">Ý tưởng</a>
+        <a href="#loi-ich">Lợi ích</a>
         <a href="#mo-hinh">Mô hình</a>
-        <a href="#trien-khai">Triển khai</a>
-        <a href="#truyen-thong">Truyền thông</a>
-        <a href="#kinh-phi">Kinh phí</a>
+        <a href="#khoanh-khac">Hình ảnh</a>
         <a href="#danh-gia">Đánh giá</a>
         <a href="#thanh-vien">Thành viên</a>
         <a href="#lien-he">Liên hệ</a>
@@ -562,16 +563,16 @@ html.anim .collage .photo{clip-path:inset(100% 0 0 0)}
       <h2 data-reveal>Một nơi để sinh viên <em>học cùng nhau</em></h2>
       <p class="lead" data-reveal>SKILL SWAP là nền tảng trao đổi và chia sẻ kỹ năng dành riêng cho sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN, do Nhóm 80 lớp Công nghệ thông tin và truyền thông thực hiện.</p>
     </div>
+    <div class="intro-video" data-reveal="clip">
+      <video id="vid" src="https://video.wixstatic.com/video/11ea02_e194b861a8a84bc8a1f177494a5250e9/file" poster="https://static.wixstatic.com/media/11ea02_c579e971f73c4f4d9264209f0900543f~mv2.jpg" controls playsinline preload="metadata" aria-label="Video giới thiệu dự án và các thành viên"></video>
+    </div>
     <div class="info">
       <div data-reveal><small>1. Tên dự án</small><h3>“SKILL SWAP”</h3><p>Nền tảng trao đổi và chia sẻ những kỹ năng dành cho sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN.</p></div>
-      <div data-reveal><small>2. Địa điểm thực hiện</small><h3>Trực tiếp & trực tuyến</h3><ul><li>Trực tiếp: Trường Đại học Ngoại ngữ – ĐHQGHN</li><li>Trực tuyến: qua website / landing page của dự án</li></ul></div>
-      <div data-reveal><small>3. Đơn vị thực hiện</small><h3>Nhóm 80</h3><ul><li>Địa chỉ: Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội</li><li>Trưởng nhóm: Trần Thị Lâm Minh</li><li>SĐT: 0382 949 218 · Email: Trantlamminh@gmail.com</li></ul></div>
-      <div data-reveal><small>4. Yêu cầu hỗ trợ · Kinh phí</small><p class="big">730.000đ</p><p>Tổng kinh phí đề nghị ULIS hỗ trợ. Nhân lực: Nhóm 80 CNTT&TT 2026.</p></div>
-      <div data-reveal><small>4. Yêu cầu hỗ trợ · Thời gian</small><p class="big">25/9 → 06/12</p><p>Thời gian thực hiện năm 2026. Hỗ trợ pháp lý: Phòng Quản trị Nguồn lực, Trường ĐH Ngoại ngữ.</p></div>
-      <div data-reveal><small>4. Yêu cầu hỗ trợ · Truyền thông</small><h3>Lan toả cùng ULIS</h3><p>ULIS TV, nhóm Facebook ICT – ULIS, cùng các đơn vị truyền thông sinh viên như iVolunteer Vietnam, Ybox.vn…</p></div>
-      <div data-reveal><small>5. Đơn vị chủ quản</small><h3>Trường ĐH Ngoại ngữ – ĐHQGHN</h3><p>Đồng thời là đơn vị phối hợp của dự án.</p></div>
-      <div data-reveal><small>5. Đơn vị thực hiện</small><h3>Nhóm 80, lớp CNTT&TT 2026</h3><p>Bảy thành viên cùng lên ý tưởng, khảo sát, thiết kế và vận hành thử nghiệm.</p></div>
+      <div data-reveal><small>2. Địa điểm thực hiện</small><h3>Trực tiếp & trực tuyến</h3><ul><li>Trực tiếp: Trường Đại học Ngoại ngữ – ĐHQGHN</li><li>Trực tuyến: qua landing page của dự án</li></ul></div>
+      <div data-reveal><small>3. Đơn vị thực hiện</small><h3>Nhóm 80</h3><ul><li>Địa chỉ: Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội</li><li>Trưởng nhóm: Trần Thị Lâm Minh</li><li>SĐT: 0382 949 218</li><li>Email: Trantlamminh@gmail.com</li></ul></div>
+      <div data-reveal><small>4. Đơn vị chủ quản</small><h3>Trường ĐH Ngoại ngữ – ĐHQGHN</h3><p>Đồng thời là đơn vị phối hợp của dự án.</p></div>
       <div data-reveal><small>5. Hỗ trợ truyền thông</small><h3>Cộng đồng ULIS</h3><p>Các CLB, Đoàn Trường và Đoàn Khoa, Phòng Đào tạo và Người học, văn phòng các Khoa Ngôn ngữ và Văn hoá.</p></div>
+      <div data-reveal><small>6. Đối tượng tham gia</small><h3>Sinh viên ULIS</h3><p>Những bạn muốn học thêm kỹ năng, có điều muốn chia sẻ, hoặc muốn vừa học vừa đóng góp cho cộng đồng.</p></div>
     </div>
   </div>
 </section>
@@ -636,7 +637,7 @@ html.anim .collage .photo{clip-path:inset(100% 0 0 0)}
       </div>
     </div>
 
-    <div class="sub-head" style="margin-bottom:1.2rem"><span>c.</span><h3>Điều SKILL SWAP làm khác đi</h3></div>
+    <div class="sub-head" style="margin-bottom:1.2rem"><span>c.</span><h3>Điều SKILL SWAP làm tốt hơn</h3></div>
     <div class="compare" data-reveal>
       <div class="crow head"><div>Tiêu chí</div><div>Mạng xã hội</div><div>Câu lạc bộ</div><div>SKILL SWAP</div></div>
       <div class="crow"><div>Kết nối đúng nhu cầu</div><div class="x">Phụ thuộc tương tác và thuật toán; bài đăng dễ trôi, khó biết ai phù hợp</div><div class="x">Theo chủ đề cố định của CLB, ít lựa chọn kỹ năng</div><div>Ghép cặp theo kỹ năng “biết” và “muốn học”</div></div>
@@ -658,7 +659,7 @@ html.anim .collage .photo{clip-path:inset(100% 0 0 0)}
       <article class="ben" data-reveal><div class="photo"><img src="https://static.wixstatic.com/media/11ea02_5de00b81ebfe45e9897cf457be0edada~mv2.jpg" alt="Hai sinh viên trò chuyện"></div><div class="tx"><span class="k">01</span><h3>Gặp đúng người</h3><p>Được ghép cặp theo kỹ năng “đang có” và “muốn học”, không còn những bài đăng tìm người trôi mất.</p></div></article>
       <article class="ben" data-reveal><div class="photo"><img src="https://static.wixstatic.com/media/11ea02_794f72025fbf44b6b9480de1ee233331~mv2.jpg" alt="Sinh viên thực hành cùng nhau"></div><div class="tx"><span class="k">02</span><h3>Học đi đôi với hành</h3><p>Mỗi buổi có mục tiêu rõ ràng, thực hành trực tiếp và nhận phản hồi ngay từ bạn đồng hành.</p></div></article>
       <article class="ben" data-reveal><div class="photo"><img src="https://static.wixstatic.com/media/11ea02_4491d948aa694144bcfcfed6f821c9a3~mv2.jpg" alt="Sinh viên thuyết trình"></div><div class="tx"><span class="k">03</span><h3>Tự tin chia sẻ</h3><p>Ai cũng vừa dạy vừa học, nên áp lực “mình chưa đủ giỏi” nhẹ đi rất nhiều.</p></div></article>
-      <article class="ben" data-reveal><div class="photo"><img src="https://static.wixstatic.com/media/11ea02_26f7efc44ab94dbe85661184ba5127fc~mv2.jpg" alt="Bàn học nhóm"></div><div class="tx"><span class="k">04</span><h3>Miễn phí, tích điểm</h3><p>Không trả phí cho từng buổi. Chia sẻ để nhận Skill Point, rồi dùng điểm học điều mình thích.</p></div></article>
+      <article class="ben" data-reveal><div class="photo"><img src="https://static.wixstatic.com/media/11ea02_26f7efc44ab94dbe85661184ba5127fc~mv2.jpg" alt="Bàn học nhóm"></div><div class="tx"><span class="k">04</span><h3>Miễn phí, tích điểm</h3><p>Không mất phí. Chia sẻ để nhận Skill Point, rồi dùng điểm học điều mình thích.</p></div></article>
     </div>
 
     <div class="sub-head"><span>e. f.</span><h3>Ai được hưởng lợi & kết quả mong đợi</h3></div>
@@ -707,7 +708,7 @@ html.anim .collage .photo{clip-path:inset(100% 0 0 0)}
     <div>
       <span class="eyebrow"><b>03</b>Cơ chế Skill Point</span>
       <h2 data-reveal style="margin:1.2rem 0">Không cần tiền,<br>chỉ cần <em>một kỹ năng.</em></h2>
-      <p class="lead" data-reveal style="margin-bottom:2rem">Bạn thử bấm xem nhé: điểm được tạm giữ khi ghép nối, và chỉ chuyển cho người chia sẻ khi buổi học đã hoàn thành.</p>
+      <p class="lead" data-reveal style="margin-bottom:2rem">Điểm được tạm giữ khi ghép nối, và chỉ chuyển cho người chia sẻ khi buổi học đã hoàn thành.</p>
       <div class="wallet" data-reveal id="wallet">
         <div class="lbl">Ví Skill Point của bạn</div>
         <div class="pts"><b id="pts">2</b><span>điểm</span></div>
@@ -726,140 +727,9 @@ html.anim .collage .photo{clip-path:inset(100% 0 0 0)}
       <div class="rule" data-reveal><span>+1</span><h4>Cách tính điểm</h4><p>Hoàn thành một buổi chia sẻ được xác nhận, bạn nhận 1 Skill Point.</p></div>
       <div class="rule" data-reveal><span>→</span><h4>Sử dụng điểm</h4><p>Dùng điểm tích luỹ để đăng ký một buổi học kỹ năng khác.</p></div>
       <div class="rule" data-reveal><span>‖</span><h4>Cơ chế tạm giữ</h4><p>Sau khi ghép nối, điểm được giữ lại cho đến khi hai bên hoàn thành buổi trao đổi mới cộng cho người chia sẻ.</p></div>
-      <div class="rule" data-reveal><span class="neg">−1</span><h4>Vắng mặt</h4><p>Đăng ký mà không tham gia sẽ bị trừ 1 điểm, trừ trường hợp khẩn cấp hoặc sức khoẻ có minh chứng.</p></div>
+      <div class="rule" data-reveal><span class="neg">−1</span><h4>Vắng mặt</h4><p>Đăng ký mà không tham gia sẽ bị trừ 1 điểm, trừ trường hợp khẩn cấp hoặc vấn đề sức khoẻ có minh chứng.</p></div>
       <div class="rule" data-reveal><span>∞</span><h4>Không hết hạn</h4><p>Điểm luôn được bảo lưu, bạn dùng bất cứ khi nào tìm được kỹ năng phù hợp.</p></div>
       <div class="rule" data-reveal><span>✦</span><h4>Workshop bổ sung</h4><p>Nhiều bạn cùng cần một kỹ năng mà chưa ai chia sẻ? Nhóm sẽ mời sinh viên giỏi từ các trường thành viên ĐHQGHN tổ chức workshop, toạ đàm.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 7 KẾ HOẠCH TRIỂN KHAI -->
-<section class="sec bg-wheat" id="trien-khai">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow"><b>04</b>Kế hoạch triển khai</span>
-      <h2 data-reveal>Từng bước, <em>từ ý tưởng đến website</em></h2>
-      <p class="lead" data-reveal>Dự án đi qua hai giai đoạn: hoàn thiện sản phẩm thử nghiệm (MVP) cùng nghiệm thu học phần, rồi truyền thông mở rộng và đưa website vào hoạt động chính thức.</p>
-    </div>
-    <div class="phases">
-      <div class="phase" data-reveal>
-        <h4><small>Giai đoạn 1</small>Hoàn thiện MVP & nghiệm thu học phần</h4>
-        <div class="tl">
-          <div class="tl-item"><span class="m">Tháng 9/2026</span><ul><li>Xác định mục đích xây dựng website</li><li>Xác định đối tượng truy cập</li><li>Lập đề xuất dự án</li></ul></div>
-          <div class="tl-item"><span class="m">Tháng 10/2026</span><ul><li>Trình chủ trương phê duyệt đề xuất</li><li>Lập và kiểm tra bản kế hoạch chi tiết</li><li>Chuẩn bị tư liệu cho các bài đăng</li></ul><p class="with">Phối hợp: TT CNTT-TT&HL, Phòng QTNL, Phòng ĐT&NH</p></div>
-          <div class="tl-item"><span class="m">Tháng 11/2026</span><ul><li>Thiết kế trang web</li><li>Thẩm định và kiểm soát nội dung đăng tải</li><li>Thử nghiệm, đăng tải nội dung lần đầu</li><li>Báo cáo kết quả thử nghiệm, nghiệm thu</li><li>Kiểm thử MVP và điều chỉnh sau phản hồi</li></ul><p class="with">Phối hợp: Ban Giám hiệu, Phòng QTNL, Phòng ĐT&NH, Văn phòng Đảng&ĐT, sinh viên toàn trường</p></div>
-        </div>
-      </div>
-      <div class="phase" data-reveal>
-        <h4><small>Giai đoạn 2</small>Truyền thông mở rộng & thử nghiệm thực tế</h4>
-        <div class="tl">
-          <div class="tl-item o"><span class="m">Tháng 11/2026</span><ul><li>Xây dựng kế hoạch truyền thông về trang web</li><li>Thẩm định nội dung và đăng tải lên mạng xã hội</li></ul></div>
-          <div class="tl-item o"><span class="m">Tháng 12/2026</span><ul><li>Đưa trang web chính thức đi vào hoạt động</li></ul></div>
-        </div>
-        <div class="photo" data-reveal="clip" style="aspect-ratio:4/3;margin-top:1rem"><img class="parallax" src="https://static.wixstatic.com/media/11ea02_cea1f8de4ce54bd2a668c58432865914~mv2.jpg" alt="Sinh viên ghi chép kế hoạch"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 8 KẾ HOẠCH TRUYỀN THÔNG -->
-<section class="sec bg-powder" id="truyen-thong">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow"><b>05</b>Kế hoạch truyền thông</span>
-      <h2 data-reveal>Kể câu chuyện SKILL SWAP <em>đến từng bạn</em></h2>
-      <p class="lead" data-reveal>Chiến dịch diễn ra từ 10/11 đến 06/12/2026, qua ba chặng: Giới thiệu dự án, Tuyển thành viên và Trải nghiệm.</p>
-    </div>
-    <div class="comm-top">
-      <div data-reveal><h4>a. Mục tiêu</h4><ul><li>Giúp sinh viên hiểu lợi ích của trao đổi kỹ năng và nhận ra điều mình có thể chia sẻ</li><li>Tiếp cận sinh viên Trường ĐH Ngoại ngữ – ĐHQGHN</li><li>Hướng tới ít nhất 30 thành viên hoàn tất xác minh và 10 buổi trao đổi thành công</li><li>Khuyến khích chia sẻ trải nghiệm, đánh giá chất lượng buổi học</li><li>Thu thập phản hồi để hoàn thiện dự án</li></ul></div>
-      <div data-reveal><h4>b. Đối tượng</h4><ul><li><b>Chính:</b> sinh viên ULIS muốn học thêm kỹ năng, có kỹ năng muốn chia sẻ, hoặc muốn vừa học vừa đóng góp</li><li><b>Hỗ trợ:</b> CLB, đội nhóm học thuật, tổ chức sinh viên ĐHQGHN; ban cán sự lớp; những bạn đã tham gia thử nghiệm</li></ul></div>
-      <div class="msg" data-reveal><h4>c. Thông điệp</h4><p>Mỗi người đều có một kỹ năng đáng chia sẻ.</p><small>Bằng cách trao đổi kiến thức và kinh nghiệm, sinh viên học hỏi lẫn nhau, phát triển bản thân và mở rộng kết nối, hoàn toàn miễn phí.</small></div>
-    </div>
-
-    <div class="sub-head"><span>d.</span><h3>Kênh truyền thông</h3></div>
-    <div class="tbl" data-reveal>
-      <table class="t">
-        <thead><tr><th>Kênh</th><th>Hình thức triển khai</th><th>Mục đích</th></tr></thead>
-        <tbody>
-          <tr><td>Facebook (Fanpage SKILL SWAP, nhóm sinh viên ĐHNN, Fanpage các CLB)</td><td>Bài giới thiệu, bài tương tác, infographic, câu chuyện người tham gia</td><td>Tiếp cận sinh viên và cung cấp thông tin chi tiết</td></tr>
-          <tr><td>Kênh liên lạc của thành viên</td><td>Chia sẻ bài viết, giới thiệu dự án cho bạn bè, mời người có kỹ năng phù hợp</td><td>Khuyến khích đăng ký qua mạng lưới cá nhân</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="sub-head"><span>e.</span><h3>Lịch đăng bài</h3></div>
-    <div class="tabs" id="tabs" data-reveal>
-      <button class="on" data-ph="all">Tất cả (11)</button>
-      <button data-ph="Giới thiệu dự án">Giới thiệu dự án</button>
-      <button data-ph="Tuyển thành viên">Tuyển thành viên</button>
-      <button data-ph="Trải nghiệm">Trải nghiệm</button>
-    </div>
-    <div class="posts" id="posts"></div>
-
-    <div class="sub-head"><span>f.</span><h3>Nguyên tắc nội dung</h3></div>
-    <div class="rules-list">
-      <div data-reveal><h5>Có sự đồng ý</h5><p>Không tự ý đăng hình ảnh, video, thông tin hay lời chia sẻ của thành viên khi chưa xin phép.</p></div>
-      <div data-reveal><h5>Thông tin chính xác</h5><p>Số liệu về thành viên, số buổi, mức độ hài lòng đều dựa trên dữ liệu đã kiểm chứng.</p></div>
-      <div data-reveal><h5>Không giả định</h5><p>Chỉ tiêu dự kiến chỉ được trình bày dưới dạng mục tiêu, không như thành tích đã đạt.</p></div>
-      <div data-reveal><h5>Thống nhất thương hiệu</h5><p>Dùng nhất quán logo, màu sắc, slogan và phong cách thiết kế của SKILL SWAP.</p></div>
-      <div data-reveal><h5>Kiểm duyệt trước</h5><p>Kiểm tra thông tin, chính tả, hình ảnh và đường dẫn trước khi đăng.</p></div>
-    </div>
-
-    <div class="sub-head"><span>g.</span><h3>Đánh giá hiệu quả truyền thông</h3></div>
-    <div class="tbl" data-reveal>
-      <table class="t">
-        <thead><tr><th>Nhóm chỉ số</th><th>Chỉ tiêu dự kiến</th><th>Cách đo lường</th></tr></thead>
-        <tbody>
-          <tr><td>Tiếp cận</td><td class="num">≥ 1.000 lượt tài khoản</td><td>Tổng hợp số liệu từ các nền tảng, hạn chế cộng trùng</td></tr>
-          <tr><td>Tương tác</td><td class="num">≥ 100 lượt</td><td>Lượt thích, bình luận, chia sẻ và các tương tác khác</td></tr>
-          <tr><td>Đăng ký</td><td class="num">≥ 50 lượt</td><td>Thống kê biểu mẫu, loại bỏ đăng ký trùng</td></tr>
-          <tr><td>Kích hoạt thành viên</td><td class="num">≥ 30 thành viên</td><td>Đối chiếu danh sách đăng ký với dữ liệu xác minh, hồ sơ kỹ năng</td></tr>
-          <tr><td>Hoạt động thực tế</td><td class="num">≥ 10 buổi trao đổi</td><td>Dựa trên xác nhận hoàn thành của các bên</td></tr>
-          <tr><td>Mức độ hài lòng</td><td class="num">≥ 80% tích cực</td><td>Tổng hợp biểu mẫu sau buổi học, công bố rõ số người trả lời</td></tr>
-          <tr><td>Khả năng duy trì</td><td class="num">Theo dõi</td><td>Số thành viên tiếp tục đăng ký buổi trao đổi tiếp theo</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- 9 DỰ TOÁN KINH PHÍ -->
-<section class="sec bg-white" id="kinh-phi">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow"><b>06</b>Dự toán kinh phí</span>
-      <h2 data-reveal>Tiết kiệm, <em>minh bạch từng khoản</em></h2>
-      <p class="lead" data-reveal>Nhóm tận dụng tối đa công cụ miễn phí (GitHub Pages, Google Forms, Canva Edu) để dồn kinh phí vào những việc thật sự cần thiết.</p>
-    </div>
-    <div class="budget">
-      <div class="tbl" data-reveal>
-        <table class="t">
-          <thead><tr><th>Nhóm chi phí</th><th>Hạng mục</th><th>Đơn vị · Đơn giá</th><th>Thành tiền</th></tr></thead>
-          <tbody>
-            <tr><td>Hạ tầng kỹ thuật & website</td><td>Tên miền (dùng tên miền miễn phí GitHub Pages)</td><td>1 · 0đ</td><td class="num">0đ</td></tr>
-            <tr><td></td><td>Hosting 1 năm (GitHub Pages; dữ liệu người dùng qua Google Forms)</td><td>1 năm · 0đ</td><td class="num">0đ</td></tr>
-            <tr><td>Hành chính & hồ sơ</td><td>In tờ trình, kế hoạch chi tiết, báo cáo kết quả gửi Ban Giám hiệu và các phòng ban</td><td>5 bộ · 25.000đ</td><td class="num">125.000đ</td></tr>
-            <tr><td>Sản xuất ấn phẩm</td><td>Tài nguyên thiết kế, công cụ dựng ảnh/video (Canva Edu)</td><td>2 tháng · 0đ</td><td class="num">0đ</td></tr>
-            <tr><td></td><td>In tờ rơi đặt tại các khu vực trong trường</td><td>100 tờ · 2.000đ</td><td class="num">200.000đ</td></tr>
-            <tr><td>Quảng bá & kênh truyền thông</td><td>Facebook Ads cho bài giới thiệu, mở đăng ký (CPM tham khảo 15.000–80.000đ/1.000 lượt)</td><td>2–3 bài · 100.000đ/tháng</td><td class="num">100.000đ</td></tr>
-            <tr><td></td><td>Hỗ trợ đối ngoại các trang CLB, hội nhóm sinh viên</td><td>3–4 trang, 4–5 nhóm · miễn phí</td><td class="num">0đ</td></tr>
-            <tr><td>Vận hành thử nghiệm</td><td>Hậu cần buổi trao đổi tại ULIS Career Hub, Khu ươm mầm đổi mới sáng tạo A9</td><td>8–10 buổi online 0đ · 1–2 buổi offline 100.000đ</td><td class="num">200.000đ</td></tr>
-            <tr><td>Dự phòng</td><td>Kinh phí dự phòng phát sinh</td><td>20%</td><td class="num">105.000đ</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <aside class="total" data-reveal>
-        <small>Tổng kinh phí đề nghị hỗ trợ</small>
-        <b><span id="totalNum">730.000</span>đ</b>
-        <div class="bars"><i style="width:17.1%;background:#A6BCC9"></i><i style="width:27.4%;background:#F29A2E"></i><i style="width:13.7%;background:#F6E0B6"></i><i style="width:27.4%;background:#6d7bc4"></i><i style="width:14.4%;background:#fff"></i></div>
-        <ul>
-          <li><span>Hành chính & hồ sơ</span><span>125.000đ</span></li>
-          <li><span>In tờ rơi</span><span>200.000đ</span></li>
-          <li><span>Quảng cáo Facebook</span><span>100.000đ</span></li>
-          <li><span>Vận hành thử nghiệm</span><span>200.000đ</span></li>
-          <li><span>Dự phòng</span><span>105.000đ</span></li>
-        </ul>
-      </aside>
     </div>
   </div>
 </section>
@@ -873,10 +743,7 @@ html.anim .collage .photo{clip-path:inset(100% 0 0 0)}
       <p class="lead" data-reveal>Buổi học online, workshop hay học nhóm nhỏ: mỗi buổi SKILL SWAP là một cách học khác nhau, nhưng đều ấm áp như nhau.</p>
     </div>
     <div class="media-grid">
-      <figure class="m v" data-reveal="clip">
-        <video id="vid" src="https://video.wixstatic.com/video/11ea02_e194b861a8a84bc8a1f177494a5250e9/file" poster="https://static.wixstatic.com/media/11ea02_c579e971f73c4f4d9264209f0900543f~mv2.jpg" muted loop playsinline preload="metadata" aria-label="Video minh hoạ làm việc nhóm"></video>
-        <button class="play" id="playBtn"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><span>Xem buổi trao đổi</span></button>
-      </figure>
+      <figure class="m v" data-reveal="clip"><img src="https://static.wixstatic.com/media/11ea02_fa9182e7737444dbb2908ecd9fd6d4f3~mv2.jpg" alt="Sinh viên học nhóm"><figcaption>Học cùng nhau</figcaption></figure>
       <figure class="m a" data-reveal="clip"><img src="https://static.wixstatic.com/media/11ea02_de91e92af563445196f4f24106862bdb~mv2.jpg" alt="Workshop chia sẻ kỹ năng"><figcaption>Workshop & toạ đàm</figcaption></figure>
       <div class="m b" data-reveal><strong>Canva · Excel · Slide · Video · Ngoại ngữ</strong></div>
       <figure class="m c" data-reveal="clip"><img src="https://static.wixstatic.com/media/11ea02_6c7c345ccaef4abcb8172b0efdbf391b~mv2.jpg" alt="Sinh viên học tập trong lớp"><figcaption>Học nhóm nhỏ</figcaption></figure>
@@ -890,7 +757,7 @@ html.anim .collage .photo{clip-path:inset(100% 0 0 0)}
 <section class="sec bg-white" id="danh-gia">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow"><b>07</b>Đánh giá & phỏng vấn</span>
+      <span class="eyebrow"><b>04</b>Đánh giá & phỏng vấn</span>
       <h2 data-reveal>Các bạn nói gì <em>sau khi thử SKILL SWAP?</em></h2>
       <p class="lead" data-reveal>Nhóm đã trò chuyện với một số bạn sinh viên và người đồng hành trong giai đoạn thử nghiệm để lắng nghe cảm nhận về dự án.</p>
     </div>
@@ -938,7 +805,7 @@ html.anim .collage .photo{clip-path:inset(100% 0 0 0)}
 <section class="sec bg-powder" id="thanh-vien">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow"><b>08</b>Thành viên</span>
+      <span class="eyebrow"><b>05</b>Thành viên</span>
       <h2 data-reveal>Bảy người bạn <em>đứng sau SKILL SWAP</em></h2>
       <p class="lead" data-reveal>Nhóm 80, lớp Công nghệ thông tin và truyền thông 2026, Trường Đại học Ngoại ngữ – ĐHQGHN. Cùng khảo sát, cùng lên ý tưởng và cùng mong muốn tạo ra một nơi học tập thật dễ thương.</p>
     </div>
@@ -956,7 +823,7 @@ html.anim .collage .photo{clip-path:inset(100% 0 0 0)}
       <ol>
         <li data-reveal>Dành cho sinh viên Trường ĐH Ngoại ngữ – ĐHQGHN</li>
         <li data-reveal>Nhận ngay 2 Skill Points khi tài khoản được xác minh</li>
-        <li data-reveal>Thử nghiệm 2–3 tuần theo nhóm nhỏ, online hoặc offline</li>
+        <li data-reveal>Chia sẻ theo cặp hoặc nhóm nhỏ, online hoặc offline</li>
       </ol>
       <div class="reg-photos">
         <div class="photo" data-reveal="clip"><img class="parallax" src="https://static.wixstatic.com/media/11ea02_a3e62088bf274e70aeb68fbfc48dc5a5~mv2.jpg" alt="Sinh viên tung mũ tốt nghiệp"></div>
@@ -998,7 +865,7 @@ html.anim .collage .photo{clip-path:inset(100% 0 0 0)}
     </div>
     <div id="faqList">
       <div class="qa open" data-reveal><button aria-expanded="true">Mình chưa giỏi lắm, có tham gia được không?<span class="pm"></span></button><div class="ans"><div><p>Được chứ! Không cần là chuyên gia mới được chia sẻ. Bạn có thể chia sẻ từ kiến thức và kinh nghiệm thực tế của mình; mục tiêu mỗi buổi sẽ do hai bạn cùng thống nhất cho vừa sức.</p></div></div></div>
-      <div class="qa" data-reveal><button aria-expanded="false">Tham gia có mất phí không?<span class="pm"></span></button><div class="ans"><div><p>Không đâu. Bạn không phải trả tiền cho từng buổi trao đổi. Thay vào đó, bạn dùng Skill Point, tích luỹ được khi chia sẻ, để đăng ký học kỹ năng khác.</p></div></div></div>
+      <div class="qa" data-reveal><button aria-expanded="false">Tham gia có mất phí không?<span class="pm"></span></button><div class="ans"><div><p>Không mất phí đâu. Thay vào đó, bạn dùng Skill Point, tích luỹ được khi chia sẻ, để đăng ký học kỹ năng khác.</p></div></div></div>
       <div class="qa" data-reveal><button aria-expanded="false">Nếu không tìm được người dạy kỹ năng mình cần?<span class="pm"></span></button><div class="ans"><div><p>Nền tảng sẽ gửi thông báo đến các thành viên để tìm người có kỹ năng đó. Nếu nhiều bạn cùng cần mà chưa ai chia sẻ, nhóm có thể mời sinh viên giỏi từ các trường thành viên ĐHQGHN tổ chức workshop hoặc toạ đàm.</p></div></div></div>
       <div class="qa" data-reveal><button aria-expanded="false">Nếu hai bên không thống nhất được lịch học?<span class="pm"></span></button><div class="ans"><div><p>Sau khi ghép nối, hai bạn có 48 giờ để thống nhất. Nếu vẫn chưa được, người học gửi minh chứng để nền tảng hỗ trợ tìm người ghép nối mới.</p></div></div></div>
       <div class="qa" data-reveal><button aria-expanded="false">Những kỹ năng nào được trao đổi?<span class="pm"></span></button><div class="ans"><div><p>Những kỹ năng phù hợp học ngang hàng như Canva, Excel cơ bản, thiết kế slide, chỉnh sửa video, giao tiếp ngoại ngữ, thuyết trình và kỹ năng học tập. SKILL SWAP không cung cấp tư vấn y tế, pháp lý hay tài chính.</p></div></div></div>
@@ -1009,7 +876,7 @@ html.anim .collage .photo{clip-path:inset(100% 0 0 0)}
 <!-- LIÊN HỆ -->
 <section class="sec contact" id="lien-he">
   <div class="wrap">
-    <span class="eyebrow"><b>09</b>Liên hệ</span>
+    <span class="eyebrow"><b>06</b>Liên hệ</span>
     <h2 data-reveal style="margin-top:1.2rem;font-size:clamp(2.4rem,6vw,5.4rem)">Mỗi người đều có một kỹ năng <em>đáng chia sẻ.</em></h2>
     <div class="c-grid">
       <div class="c-cards">
@@ -1069,33 +936,11 @@ const card = r => `<article class="tcard"><span class="swap">${r[2]}</span><p>�
 $('#tst').innerHTML = reviews.concat(reviews).map(card).join('');
 
 const team = [
-  ['Trần Thị Lâm Minh','25040882','Trưởng nhóm'],['Vũ Tuệ Minh','24042075','Thành viên'],['Dương Kim Thảo My','25040884','Thành viên'],['Lã Hà My','25042503','Thành viên'],
-  ['Vũ Quang Minh','25040146','Thành viên'],['Trần Tuệ Minh','25040284','Thành viên'],['Trịnh Thị Ngọc Minh','25041291','Thành viên']
+  ['Trần Thị Lâm Minh','25040882','Trưởng nhóm','https://static.wixstatic.com/media/11ea02_fb8a6fd4a9ac4f98b38f9cc3df264c75~mv2.jpg'],['Vũ Tuệ Minh','24042075','Thành viên','https://static.wixstatic.com/media/11ea02_6b60ffc59f714515a61d9dcb407e592a~mv2.jpg'],['Dương Kim Thảo My','25040884','Thành viên','https://static.wixstatic.com/media/11ea02_65adc618fa1e402cb11e6453db95c8ac~mv2.jpg'],['Lã Hà My','25042503','Thành viên','https://static.wixstatic.com/media/11ea02_0b2a5b1855844a9fbbe35f89c4589b13~mv2.jpg'],
+  ['Vũ Quang Minh','25040146','Thành viên','https://static.wixstatic.com/media/11ea02_7a5389fbc5a6445f83f200150aa0e47e~mv2.jpg'],['Trần Tuệ Minh','25040284','Thành viên','https://static.wixstatic.com/media/11ea02_22ead8c977fd40af87a50a3711077c9f~mv2.jpg'],['Trịnh Thị Ngọc Minh','25041291','Thành viên','https://static.wixstatic.com/media/11ea02_78e361cffb3748fda882a71d06544526~mv2.jpg']
 ];
-const avBg = ['#F29A2E','#3E4B8E','#A6BCC9','#1E2F5C','#e8b86a','#5868b8','#7f9db0'];
-$('#team').innerHTML = team.map((m, i) => `<article class="mem${i ? '' : ' lead'}" data-reveal><div class="av" style="background:${avBg[i]}">${m[0].split(' ').slice(-2).map(w => w[0]).join('')}</div><div class="tx"><b>${m[0]}</b><small>MSSV ${m[1]}</small><br><span class="role">${m[2]}</span></div></article>`).join('')
+$('#team').innerHTML = team.map((m, i) => `<article class="mem${i ? '' : ' lead'}" data-reveal><div class="av"><img src="${m[3]}" alt="Ảnh ${m[0]}" loading="lazy"></div><div class="tx"><b>${m[0]}</b><small>MSSV ${m[1]}</small><br><span class="role">${m[2]}</span></div></article>`).join('')
   + `<div class="team-intro" data-reveal><p>“Chúng mình tin rằng ai cũng có điều đáng để trao đi.”</p><small>Nhóm 80 · CNTT&TT 2026</small></div>`;
-
-const posts = [
-  ['10/11','Giới thiệu dự án','SKILL SWAP – Trao điều mình giỏi, học điều mình thích','Giới thiệu ý tưởng, vấn đề dự án giải quyết, đối tượng tham gia và giá trị cốt lõi.','Thảo My, Vũ Minh'],
-  ['12/11','Giới thiệu dự án','Không cần tiền, chỉ cần một kỹ năng để trao đổi?','Giải thích cơ chế chia sẻ, tích luỹ và sử dụng Skill Points; tham gia không cần trả phí.','Lâm Minh, Ngọc Minh'],
-  ['14/11','Giới thiệu dự án','Một buổi SKILL SWAP diễn ra như thế nào?','Infographic/video mô phỏng quy trình từ đăng ký, ghép nối đến buổi học và đánh giá.','Tuệ Minh, Thảo My'],
-  ['16/11','Tuyển thành viên','MỞ ĐĂNG KÝ – Bạn muốn trao đổi kỹ năng nào?','Công bố biểu mẫu, đối tượng, nhóm kỹ năng và thời gian thử nghiệm.','Hà My, Vũ Minh'],
-  ['18/11','Tuyển thành viên','Mình chưa giỏi lắm, có thể tham gia không?','Giải đáp băn khoăn: không cần là chuyên gia, mục tiêu được thống nhất cho phù hợp.','Lâm Minh, Hà My'],
-  ['20/11','Tuyển thành viên','Bạn biết gì mà người khác đang muốn học?','Ví dụ kỹ năng gần gũi: slide, Excel, video, ngoại ngữ, tìm học bổng.','Tuệ Minh, Vũ Minh'],
-  ['22/11','Tuyển thành viên','Đừng để kỹ năng của bạn chỉ nằm trong CV!','Nhấn mạnh giá trị thực hành, nhắc lại biểu mẫu và hạn đăng ký.','Ngọc Minh, Thảo My'],
-  ['27/11','Trải nghiệm','Những buổi SKILL SWAP đầu tiên: học cùng nhau có gì vui?','Giới thiệu hoạt động thử nghiệm, hình ảnh khi được người tham gia đồng ý.','Tuệ Minh, Hà My'],
-  ['29/11','Trải nghiệm','Từ người chia sẻ đến người học: một lần đổi kỹ năng','Chia sẻ trải nghiệm thực tế của thành viên trong quá trình trao đổi.','Ngọc Minh, Vũ Minh'],
-  ['02/12','Trải nghiệm','Bạn muốn SKILL SWAP tốt hơn ở điểm nào?','Mời thành viên đánh giá ghép nối, nội dung, cách quản lý điểm và mức hài lòng.','Lâm Minh, Vũ Minh'],
-  ['06/12','Trải nghiệm','SKILL SWAP – Những kỹ năng đã được trao đi','Tổng hợp kết quả thử nghiệm, cảm ơn cộng đồng và định hướng tiếp theo.','Tuệ Minh, Ngọc Minh']
-];
-const renderPosts = ph => $('#posts').innerHTML = posts.filter(p => ph === 'all' || p[1] === ph).map((p, i) =>
-  `<article class="post" style="animation-delay:${i * .05}s"><span class="d">${p[0]}/2026 · ${p[1]}</span><h5>${p[2]}</h5><p>${p[3]}</p><span class="by">Phụ trách: ${p[4]}</span></article>`).join('');
-renderPosts('all');
-$$('#tabs button').forEach(b => b.addEventListener('click', () => {
-  $$('#tabs button').forEach(x => x.classList.toggle('on', x === b)); renderPosts(b.dataset.ph);
-  window.ScrollTrigger && ScrollTrigger.refresh();
-}));
 
 /* ---------- header, progress, active menu ---------- */
 const site = $('#site'), links = $$('#menu a');
@@ -1134,11 +979,7 @@ $$('.qa button').forEach(b => b.addEventListener('click', () => {
 }));
 
 /* ---------- video ---------- */
-const vid = $('#vid'), playBtn = $('#playBtn');
-playBtn.addEventListener('click', () => {
-  if (vid.paused) { vid.play(); playBtn.querySelector('span').textContent = 'Tạm dừng'; }
-  else { vid.pause(); playBtn.querySelector('span').textContent = 'Xem buổi trao đổi'; }
-});
+const vid = $('#vid');
 
 /* ---------- Skill Point wallet ---------- */
 let pts = 2, held = 0;
@@ -1249,12 +1090,7 @@ $$('.row').forEach(r => {
     gsap.to(bar, { scaleX: 1, duration: 1.8, ease: 'expo.out' });
   }});
 });
-// budget total counter
-const tot = { v: 0 };
-ScrollTrigger.create({ trigger: '.total', start: 'top 85%', once: true, onEnter: () => gsap.to(tot, { v: 730000, duration: 2, ease: 'expo.out', onUpdate: () => $('#totalNum').textContent = Math.round(tot.v / 1000 * 1000).toLocaleString('vi-VN') }) });
-
 gsap.from('.crow:not(.head)', { opacity: 0, y: 20, stagger: .12, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.compare', start: 'top 85%' } });
-gsap.from('.tl-item', { opacity: 0, x: -24, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.phases', start: 'top 80%' } });
 
 const mm = gsap.matchMedia();
 mm.add('(min-width: 901px)', () => {
@@ -1269,7 +1105,7 @@ mm.add('(max-width: 900px)', () => {
 });
 
 gsap.from('.footer-word span', { yPercent: 35, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.footer-word', start: 'top bottom', end: 'bottom bottom', scrub: true } });
-ScrollTrigger.create({ trigger: '#vid', start: 'top 75%', end: 'bottom 20%', onEnter: () => vid.play().catch(() => {}), onEnterBack: () => vid.play().catch(() => {}), onLeave: () => vid.pause(), onLeaveBack: () => vid.pause() });
+ScrollTrigger.create({ trigger: '#vid', start: 'top bottom', end: 'bottom top', onLeave: () => vid.pause(), onLeaveBack: () => vid.pause() });
 addEventListener('load', () => ScrollTrigger.refresh());
 })();
 </script>
